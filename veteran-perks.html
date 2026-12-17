@@ -10,37 +10,14 @@
 .perks-hero{background:var(--forest);color:#fff;padding:clamp(2rem,5vw,4rem) 0}.perks-hero h1{font:clamp(2.4rem,5vw,4rem) var(--font-display);margin:.2rem 0}.perks-hero p{max-width:760px}.perks-wrap{width:min(var(--max),calc(100% - 2rem));margin:auto}.perks-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;padding:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);margin:1.5rem 0}.perks-filters label{display:grid;gap:.35rem;font-weight:700}.perks-filters select{min-height:46px;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:white;font:inherit;color:var(--ink)}.perks-count{color:var(--muted)}.perks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin:1rem 0 3rem}.perk-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.2rem;box-shadow:var(--shadow)}.perk-card h2{font:1.5rem var(--font-display);margin:.4rem 0}.perk-tags{display:flex;gap:.4rem;flex-wrap:wrap}.perk-tag{font-size:.8rem;font-weight:700;border-radius:999px;padding:.2rem .65rem;background:var(--clay-soft);color:var(--ink-2)}.perk-card dl{display:grid;grid-template-columns:8rem 1fr;gap:.45rem;margin:.8rem 0}.perk-card dt{font-weight:700}.perk-card dd{margin:0}.perk-card a{color:var(--forest);font-weight:700;text-underline-offset:3px}.perks-note{background:var(--clay-soft);padding:1rem;border-left:4px solid var(--clay);border-radius:8px}.empty-state{padding:2rem;background:var(--surface);border-radius:var(--radius-lg);text-align:center}
 </style>
 <script defer src="/veteran-perks-data.js"></script><script defer src="/veteran-perks.js"></script>
-  <link rel="stylesheet" href="/field-guide.css?v=20261217">
 </head><body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<aside class="v4-urgent" aria-label="Veterans Crisis Line">
-  <div class="v4-wrap">
-    <strong>Veterans Crisis Line</strong>
-    <a href="tel:988">Call 988, then press 1</a>
-    <a href="sms:838255">Text 838255</a>
-    <a href="https://www.veteranscrisisline.net/get-help-now/chat/">Crisis chat</a>
-    <a href="tel:911">Immediate danger: 911</a>
-  </div>
-</aside>
-<aside class="v4-housing" aria-label="Urgent housing help">
-  <div class="v4-wrap"><strong>Need a safe place tonight?</strong><a href="tel:+18774243838">VA housing: 877-424-3838</a></div>
-</aside>
-<header class="v4-header">
-  <div class="v4-wrap v4-head">
-    <a class="v4-brand" href="/" aria-label="Vols4Vets home"><img src="/favicon.svg?v=v4v-orange" width="37" height="37" alt=""><span>Vols4Vets</span></a>
-    <nav class="v4-nav" id="main-nav" aria-label="Main navigation">
-      <a href="/resources">Find help</a>
-      <a href="/help-near-you">Help near you</a>
-      <a href="/sections">Free guides</a>
-      <a href="/books">Books</a>
-      <a href="/get-the-guide" class="v4-free">Free resources</a>
-      <a href="/search">Search</a>
-    </nav>
-  </div>
-</header>
+<div class="crisis-bar" role="region" aria-label="Veteran crisis help"><div class="crisis-inner"><p class="crisis-copy"><strong>Veteran in crisis or worried about one?</strong> Call 988, then press 1. Text 838255. If there is immediate danger, call 911.</p><div class="crisis-actions"><a class="crisis-btn" href="tel:988">Call 988, then press 1</a><a class="crisis-btn" href="sms:838255">Text 838255</a><a class="crisis-btn crisis-btn-911" href="tel:911">Call 911 if in immediate danger</a></div></div></div>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="/"><img class="brand-mark" src="/brand-mark.webp" alt="Vols4Vets" width="46" height="46"><span class="brand-text"><span class="brand-name">Vols4Vets</span><span class="brand-tag">Veteran Resource Guide</span></span></a><form class="header-search" action="/search" method="get" role="search"><label class="sr-only" for="nav-search">Search resources</label><input id="nav-search" name="q" type="search" placeholder="Search DD214, VA, housing, jobs…"><button type="submit">Search</button></form><button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-nav-toggle>Menu</button><nav id="main-nav" class="main-nav" aria-label="Main navigation"><a href="/find-my-next-step">Start</a><a href="/search">Search</a><a href="/resources">Resources</a><a href="/sections">Book sections</a><a href="/sections/east-tennessee-and-the-smokies">East Tennessee</a><a href="/about">About</a><a class="nav-cta" href="/find-my-next-step">Find my next step</a>      <a href="/get-the-guide">Free resources</a>
+</nav></div></header>
 <main id="main"><section class="perks-hero"><div class="perks-wrap"><p class="eyebrow">Vols4Vets • Living directory</p><h1>Veteran Perks</h1><p>Find benefits you can actually use. Choose your state, narrow the list by category and cost, then check the eligibility details and provider source before you make plans.</p></div></section>
 <section class="section"><div class="perks-wrap"><div class="perks-note"><strong>Check the terms before you act.</strong> Offers change. A listed benefit may require proof of service, residency, advance booking or payment of fees not covered by the offer. Confirm current details with the provider.</div>
 <div class="perks-filters" aria-label="Filter benefits"><label for="perk-state">State<select id="perk-state"><option value="">All states and national programs</option></select></label><label for="perk-category">Benefit category<select id="perk-category"><option value="">All categories</option></select></label><label for="perk-status">Cost/status<select id="perk-status"><option value="">All statuses</option><option>FREE</option><option>DISCOUNTED</option><option>FEE-BASED</option><option>CONDITIONAL</option></select></label></div>
 <p id="perk-count" class="perks-count" aria-live="polite"></p><div id="perk-results" class="perks-grid"></div></div></section></main>
-<footer class="site-footer"><div class="container"><p>Vols4Vets is an independent resource guide, not the VA. Verify current terms with each provider.</p><p><a href="/verification-policy">How we verify information</a> · <a href="/correction-request">Report an update</a></p></div></footer>
+<footer class="site-footer"><div class="container"><p>Vols4Vets is an independent resource guide, not the VA. Verify current terms with each provider.</p><p><a href="/get-the-guide">Free resources</a> · <a href="/verification-policy">How we verify information</a> · <a href="/correction-request">Report an update</a></p></div></footer>
 </body></html>
