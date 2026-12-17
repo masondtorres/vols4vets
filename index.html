@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/main.css?v=20261025-official-sources">
-  <meta name="theme-color" content="#16302a">
+  <meta name="theme-color" content="#333333">
   <meta property="og:title" content="Vols4Vets Veteran Resource Guide companion">
   <meta property="og:description" content="Official resources for veterans and families nationwide. Find care, benefits or local help. No account needed.">
   <meta property="og:url" content="https://www.vols4vets.com/">
@@ -23,51 +23,52 @@
   <meta name="twitter:image" content="https://www.vols4vets.com/og-card.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.vols4vets.com/#organization","name":"Vols4Vets LLC","alternateName":["Vols4Vets","Vols4Vets Veteran Resource Guide"],"url":"https://www.vols4vets.com/","logo":"https://www.vols4vets.com/brand-mark-lg.webp","image":"https://www.vols4vets.com/og-card.jpg","areaServed":["East Tennessee","United States"],"address":{"@type":"PostalAddress","addressLocality":"Sevierville","addressRegion":"TN","addressCountry":"US"},"description":"Independent companion site for the Vols4Vets Veteran Resource Guide. Not the Department of Veterans Affairs."},{"@type":"WebSite","@id":"https://www.vols4vets.com/#website","url":"https://www.vols4vets.com/","name":"Vols4Vets Veteran Resource Guide","description":"Official-source first starting points for veterans and families.","inLanguage":"en","publisher":{"@id":"https://www.vols4vets.com/#organization"},"publishingPrinciples":"https://www.vols4vets.com/verification-policy","potentialAction":{"@type":"SearchAction","target":"https://www.vols4vets.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
   <style>
-.home-width {width:min(1100px,calc(100% - 2rem));margin-inline:auto}
+:root{--home-orange:#ff8200;--home-smokey:#333;--home-ink:#232323;--home-line:#dedbd6;--home-link:#7b3505}
+body{background:#fff}
+.home-width{width:min(1080px,calc(100% - 2rem));margin-inline:auto}
 .home-emergency{background:#6b1212;color:#fff;font-size:.94rem}
-.home-emergency-inner,.home-header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem 1rem;padding-block:.25rem}
-.home-emergency-links{display:flex;flex-wrap:wrap;gap:0 1rem}
+.home-emergency-inner,.home-header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.25rem}
+.home-emergency-links,.home-header nav{display:flex;flex-wrap:wrap;gap:0 1rem}
 .home-emergency a,.home-header nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2rem}
-.home-emergency a:focus-visible,.home-header a:focus-visible,.home-local a:focus-visible{outline-color:#ffd78d}
-.home-header{color:#fff;background:#16302a;border-bottom:1px solid #3c554a}
-.home-header-inner{justify-content:space-between;min-height:65px}
-.home-header nav{display:flex;flex-wrap:wrap;gap:0 1rem}
-.home-header nav a{text-decoration:none}
+.home-emergency a:focus-visible{outline-color:#fff}
+.home-header{background:#fff;color:var(--home-ink);border-bottom:1px solid var(--home-line)}
+.home-header-inner{justify-content:space-between;min-height:70px}
+.home-header .brand-name{color:var(--home-ink)}
+.home-header nav a{font-weight:650;text-decoration:none}
 .home-header nav a:hover{text-decoration:underline}
-.home-intro{color:#fff;background:radial-gradient(ellipse at 100% 0,#315340 0,transparent 68%),#16302a;padding-block:clamp(1.5rem,4vw,3.8rem)}
-.home-kicker{margin:0 0 .4rem;font-size:.82rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
-.home-intro .home-kicker,.home-local .home-kicker{color:#f6d6a2}
-.home-main h1,.home-main h2{font-family:var(--font-display);line-height:1.06;margin:0;letter-spacing:-.025em}
-.home-main h1{font-size:clamp(2.15rem,6vw,4.25rem);max-width:22ch;color:#fff}
-.home-main h2{font-size:clamp(1.62rem,3.7vw,2.5rem);color:inherit}
-.home-lead{font-size:clamp(1rem,2vw,1.2rem);max-width:53ch;margin:.7rem 0 1.15rem;color:#eff2eb}
-.home-query{display:flex;gap:.4rem;max-width:34rem;margin:0}
-.home-query input,.home-query button{font:inherit;min-height:48px;border-radius:.4rem}
-.home-query input{width:100%;min-width:0;border:1px solid #fff;padding:.6rem .75rem;background:#fff;color:#182a22}
-.home-query button{padding:.5rem 1rem;border:1px solid #ffdca5;background:#ffdca5;color:#262015;font-weight:750}
-.home-query button:hover{background:#fff}
-.home-query input:focus-visible,.home-query button:focus-visible{outline-color:#fff}
-.home-needs,.home-more{padding-block:clamp(1.4rem,4vw,3.2rem)}
-.home-section-top{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:.9rem}
-.home-text-link,.home-need a,.home-more a,.home-local a{text-underline-offset:.2rem;font-weight:700}
-.home-text-link,.home-need a,.home-more-links a,.home-local-links a{display:inline-flex;align-items:center;gap:.25rem;min-height:44px}
-.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
-.home-need{background:#fffcf6;border:1px solid #d8d0c2;border-radius:.65rem;border-top:3px solid #3c6a54;padding:.8rem 1rem .45rem;display:flex;flex-direction:column}
-.home-need-priority{border-top-color:#8b1e1e}
-.home-need h3{font-size:1.12rem;line-height:1.25;margin:0;color:#16302a}
-.home-need p{margin:.35rem 0 .1rem;line-height:1.45;color:#34463c;flex-grow:1}
-.home-need a,.home-more a,.home-text-link{color:#194c35}
-.home-need-priority a:first-of-type{color:#6b1212}
-.home-need-priority .home-secondary-link{font-size:.94rem}
-.home-local{background:#1e3b30;color:#fff;padding-block:clamp(1.25rem,3vw,2.5rem)}
-.home-local-inner{display:grid;grid-template-columns:1.3fr 1fr;gap:.65rem 2rem;align-items:center}
-.home-local p:last-child{max-width:52ch;margin:.55rem 0 0;color:#eef0e8}
-.home-local-links{display:grid}
-.home-more-links{display:flex;flex-wrap:wrap;column-gap:1.2rem}
-.home-sources{border-top:1px solid #cfc6b8;color:#34463c;font-size:.95rem;margin-top:.75rem;padding-top:.35rem;max-width:75ch}
-.home-sources p{margin:.45rem 0}
-@media(max-width:780px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.home-grid,.home-local-inner{grid-template-columns:1fr}.home-header nav{gap:0 .65rem}.home-header .brand-mark{width:36px;height:36px;flex-basis:36px}.home-header-inner{gap:0 .6rem}.home-emergency-inner{row-gap:0}.home-emergency-links{gap:0 .7rem}.home-width{width:calc(100% - 1.5rem)}.home-need{padding-top:.65rem}}
+.home-main{color:var(--home-ink)}
+.home-intro{border-bottom:1px solid var(--home-line);background:#f8f7f4}
+.home-intro .home-width{padding-block:clamp(1.5rem,5vw,3.7rem)}
+.home-marker{margin:0 0 .75rem;border-left:6px solid var(--home-orange);padding-left:.65rem;font-weight:750}
+.home-main h1,.home-main h2{font-family:var(--font-display);line-height:1.04;letter-spacing:-.028em;margin:0;color:inherit}
+.home-main h1{font-size:clamp(2.6rem,7vw,5.2rem);max-width:18ch}
+.home-main h2{font-size:clamp(1.65rem,4vw,2.35rem)}
+.home-lead{font-size:clamp(1.05rem,2vw,1.2rem);max-width:49ch;margin:.65rem 0 1rem}
+.home-query{display:flex;max-width:34rem;margin:0}
+.home-query input,.home-query button{font:inherit;min-height:49px;border-radius:0}
+.home-query input{width:100%;min-width:0;border:1px solid #777;border-right:0;padding:.55rem .75rem;background:#fff;color:var(--home-ink)}
+.home-query button{border:1px solid #8b4100;padding:.5rem 1.05rem;background:var(--home-orange);color:#1d1d1d;font-weight:800}
+.home-query button:hover{background:#ff9d40}
+.home-main a{color:var(--home-link);text-underline-offset:.19em}
+.home-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(1.55rem,5vw,4.6rem);padding-block:clamp(1.5rem,4vw,2.9rem)}
+.home-need-list{margin:.85rem 0 0;padding:0;list-style:none;border-top:2px solid var(--home-smokey)}
+.home-need-list li{border-bottom:1px solid var(--home-line);padding:.25rem 0 .45rem}
+.home-need-list a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-size:1.12rem;font-weight:750}
+.home-need-list p{margin:-.16rem 0 .2rem;color:#494744;max-width:57ch}
+.home-need-list .home-secondary-link{font-size:1rem;margin-left:.65rem}
+.home-need-list li:first-child a:first-child{color:#6b1212}
+.home-aside{align-self:start;border-top:6px solid var(--home-orange);padding-top:.9rem}
+.home-aside p{margin:.55rem 0 .25rem}
+.home-local-links,.home-guide-links{list-style:none;padding:0;margin:0}
+.home-local-links a,.home-guide-links a,.home-next{display:inline-flex;align-items:center;min-height:44px;font-weight:700;gap:.3rem}
+.home-aside details{border-top:1px solid var(--home-line);margin-top:.6rem}
+.home-aside summary{cursor:pointer;min-height:44px;padding:.56rem 0;font-weight:700}
+.home-aside summary:focus-visible{outline:3px solid var(--home-link);outline-offset:3px}
+.home-notes{padding-block:1rem 1.65rem;border-top:1px solid var(--home-line);font-size:.98rem}
+.home-notes p{max-width:76ch;margin:.4rem 0}
+.home-guide-links{display:flex;gap:0 1.25rem;flex-wrap:wrap}
+.site-footer{background:var(--home-smokey)}
+@media(max-width:690px){.home-layout{grid-template-columns:1fr}.home-header .brand-mark{width:36px;height:36px;flex-basis:36px}.home-header-inner{min-height:56px;gap:0 .85rem}.home-width{width:calc(100% - 1.5rem)}.home-need-list .home-secondary-link{margin-left:0;display:flex;width:max-content;max-width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
   <script defer src="/site.js"></script>
@@ -101,9 +102,9 @@
 <main id="main" class="home-main">
   <section class="home-intro">
     <div class="home-width">
-      <p class="home-kicker">Independent guide for U.S. veterans and families</p>
-      <h1>Find the help you need after serving.</h1>
-      <p class="home-lead">Get to the official source for benefits, care, records or help near you. No account or private information needed here.</p>
+      <p class="home-marker">A field guide for veterans and their families</p>
+      <h1>Find veterans’ help.</h1>
+      <p class="home-lead">Find care, get your military records, or talk to someone who can help with a claim. Anywhere in the U.S. No account needed.</p>
       <form action="/search" method="get" class="home-query" role="search">
         <label class="sr-only" for="home-search">Search veterans resources</label>
         <input id="home-search" name="q" type="search" placeholder="Try DD214, VA claim or housing" required>
@@ -111,45 +112,42 @@
       </form>
     </div>
   </section>
-  <section class="home-width home-needs" aria-labelledby="needs-heading">
-    <div class="home-section-top">
-      <div>
-        <p class="home-kicker">Start with what matters today</p>
-        <h2 id="needs-heading">What do you need help with?</h2>
-      </div>
-      <a class="home-text-link" href="/find-my-next-step">Not sure? Find my next step</a>
-    </div>
-    <div class="home-grid">
-      <article class="home-need"><h3>Get VA health care</h3><p>Find out if you qualify and what you’ll need to apply.</p><a href="https://www.va.gov/health-care/how-to-apply/">Apply for VA health care <span aria-hidden="true">↗</span></a></article>
-      <article class="home-need"><h3>Get help with a VA claim</h3><p>Find a VA-accredited representative. Accredited Veterans Service Organization (VSO) help is free.</p><a href="https://www.va.gov/get-help-from-accredited-representative/">Find accredited claim help <span aria-hidden="true">↗</span></a></article>
-      <article class="home-need"><h3>Replace a DD214 or find records</h3><p>Request discharge papers and other military service records.</p><a href="https://www.va.gov/records/get-military-service-records/">Request military records <span aria-hidden="true">↗</span></a></article>
-      <article class="home-need home-need-priority"><h3>At risk of losing housing?</h3><p>Reach VA’s free, confidential housing support 24/7.</p><a href="tel:18774243838">Call 877-424-3838</a> <a class="home-secondary-link" href="https://department.va.gov/homeless/nationalcallcenter/">Official housing help <span aria-hidden="true">↗</span></a></article>
-      <article class="home-need"><h3>Find work or go to school</h3><p>Start with VA education, training and career support.</p><a href="https://www.va.gov/careers-employment/">Find career help <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="https://www.va.gov/education/">Explore education benefits <span aria-hidden="true">↗</span></a></article>
-      <article class="home-need"><h3>Help a veteran or their family</h3><p>Find benefits for spouses, dependents, survivors and caregivers.</p><a href="https://www.va.gov/family-and-caregiver-benefits/">Find VA family and caregiver benefits <span aria-hidden="true">↗</span></a></article>
-    </div>
-  </section>
-  <section class="home-local" aria-labelledby="local-heading">
-    <div class="home-width home-local-inner">
-      <div><p class="home-kicker">Nationwide</p><h2 id="local-heading">Find help near you</h2><p>Use the VA locator to look up nearby facilities by city, state or ZIP code. State veterans offices are a separate place to ask about state benefits.</p></div>
-      <div class="home-local-links">
-        <a href="https://www.va.gov/find-locations/">Find VA locations <span aria-hidden="true">↗</span></a>
-        <a href="https://www.mass.gov/info-details/finding-state-veteran-service-office-or-department-outside-of-massachusetts">Find your state veterans office <span aria-hidden="true">↗</span></a>
-        <a href="/sections/east-tennessee-and-the-smokies">East Tennessee and the Smokies</a>
-      </div>
-    </div>
-  </section>
-  <section class="home-width home-more" aria-labelledby="more-heading">
-    <h2 id="more-heading">More ways to find an answer</h2>
-    <div class="home-more-links">
-      <a href="/resources">Browse all resources</a>
-      <a href="/sections">Explore all 11 book sections</a>
-      <a href="/sections/overseas-oconus-and-returning-home">Get help overseas</a>
-      <a href="/sections/discounts-travel-parks-recreation-and-veterans-day-deals">Find travel and discounts</a>
-    </div>
-    <div class="home-sources">
-      <p><strong>Go to the source for current details.</strong> Links marked ↗ take you to an official site. The agencies that run these programs set eligibility, deadlines and requirements. Featured official sources checked <time datetime="2026-12-17">December 17, 2026</time>. That date does not cover every guide page.</p>
-      <p>Vols4Vets is independent and is not the VA. <a href="/verification-policy">How we verify sources</a> · <a href="/correction-request">Report a broken link or outdated information</a></p>
-    </div>
+  <div class="home-width home-layout">
+    <section aria-labelledby="needs-heading">
+      <h2 id="needs-heading">What do you need?</h2>
+      <ul class="home-need-list">
+        <li><a href="tel:18774243838">Housing help now: 877-424-3838</a><a class="home-secondary-link" href="https://department.va.gov/homeless/nationalcallcenter/">VA housing help <span aria-hidden="true">↗</span></a><p>If you’re homeless or at risk of losing housing, you can reach the VA free and confidentially, 24/7.</p></li>
+        <li><a href="https://www.va.gov/health-care/how-to-apply/">Apply for VA health care <span aria-hidden="true">↗</span></a><p>See who qualifies and what you’ll need to apply.</p></li>
+        <li><a href="https://www.va.gov/get-help-from-accredited-representative/">Get help with a VA claim <span aria-hidden="true">↗</span></a><p>Find an accredited representative. Accredited Veterans Service Organization help is free.</p></li>
+        <li><a href="https://www.va.gov/records/get-military-service-records/">Get a DD214 or other military records <span aria-hidden="true">↗</span></a><p>Request a copy of your discharge papers or service records.</p></li>
+        <li><a href="https://www.va.gov/careers-employment/">Find work and training <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="https://www.va.gov/education/">Use education benefits <span aria-hidden="true">↗</span></a><p>Explore career services, the GI Bill and other education benefits.</p></li>
+        <li><a href="https://www.va.gov/family-and-caregiver-benefits/">Find help for families and caregivers <span aria-hidden="true">↗</span></a><p>See benefits for spouses, dependents, survivors and people caring for a veteran.</p></li>
+      </ul>
+      <a class="home-next" href="/find-my-next-step">Not sure where to start? Find your next step</a>
+    </section>
+    <section class="home-aside" aria-labelledby="local-heading">
+      <h2 id="local-heading">Find help near you.</h2>
+      <p>Look up VA facilities by city or ZIP code. Your state veterans office can help you find state benefits.</p>
+      <ul class="home-local-links">
+        <li><a href="https://www.va.gov/find-locations/">Find VA locations <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.mass.gov/info-details/finding-state-veteran-service-office-or-department-outside-of-massachusetts">Find your state veterans office <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <details><summary>East Tennessee or living overseas?</summary>
+        <ul class="home-local-links">
+          <li><a href="/sections/east-tennessee-and-the-smokies">East Tennessee and the Smokies</a></li>
+          <li><a href="/sections/overseas-oconus-and-returning-home">Living overseas or coming home</a></li>
+        </ul>
+      </details>
+    </section>
+  </div>
+  <section class="home-width home-notes" aria-label="Book guide and source information">
+    <ul class="home-guide-links">
+      <li><a href="/resources">Browse all resources</a></li>
+      <li><a href="/sections">Read the book guide</a></li>
+      <li><a href="/sections/discounts-travel-parks-recreation-and-veterans-day-deals">Find travel and discounts</a></li>
+    </ul>
+    <p>Links marked ↗ go to official websites. Check there for the latest eligibility rules, deadlines and forms. We checked the official links featured here on <time datetime="2026-12-17">December 17, 2026</time>.</p>
+    <p>Vols4Vets is independent and is not affiliated with the VA or the University of Tennessee. <a href="/verification-policy">How we verify sources</a> · <a href="/correction-request">Report outdated information</a></p>
   </section>
 </main>
 <footer class="site-footer">
@@ -160,7 +158,7 @@
           <img class="brand-mark" src="/brand-mark.webp" alt="Vols4Vets" width="46" height="46">
           <span class="brand-text"><span class="brand-name">Vols4Vets</span><span class="brand-tag">Veteran Resource Guide</span></span>
         </a>
-        <p>Independent veteran resource routing from Sevierville, Tennessee. Vols4Vets is not the VA, not a crisis line, not a law firm, not a medical provider, not a benefits office and not an accredited claims representative.</p>
+        <p>Independent veteran resource guide based in Sevierville, Tennessee. Vols4Vets is not the VA, not a crisis line, not a law firm, not a medical provider, not a benefits office and not an accredited claims representative.</p>
       </div>
       <div>
         <h3>Start</h3>
