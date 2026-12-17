@@ -3,18 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Vols4Vets | Veteran Resource Guide companion - East Tennessee roots, national reach</title>
-  <meta name="description" content="Independent companion site for the Vols4Vets Veteran Resource Guide. Find the next official door for crisis help, VA starting points, records, housing, jobs, family support and East Tennessee offices. Not the VA.">
+  <title>Vols4Vets | Find Veterans Benefits, Care & Local Help Nationwide</title>
+  <meta name="description" content="Find official help nationwide with VA health care, disability claims, military records, housing, jobs, education and family support. Independent. No account needed.">
   <link rel="canonical" href="https://www.vols4vets.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/source-sans-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/fraunces-1.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/east-tennessee-hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/main.css?v=20261025-official-sources">
   <meta name="theme-color" content="#16302a">
   <meta property="og:title" content="Vols4Vets Veteran Resource Guide companion">
-  <meta property="og:description" content="East Tennessee roots. National reach. Official sources first. Not the VA.">
+  <meta property="og:description" content="Official resources for veterans and families nationwide. Find care, benefits or local help. No account needed.">
   <meta property="og:url" content="https://www.vols4vets.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.vols4vets.com/og-card.jpg">
@@ -25,188 +22,133 @@
   <meta name="twitter:description" content="Clear starting points for veterans and families. Official sources first. Not the VA.">
   <meta name="twitter:image" content="https://www.vols4vets.com/og-card.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.vols4vets.com/#organization","name":"Vols4Vets LLC","alternateName":["Vols4Vets","Vols4Vets Veteran Resource Guide"],"url":"https://www.vols4vets.com/","logo":"https://www.vols4vets.com/brand-mark-lg.webp","image":"https://www.vols4vets.com/og-card.jpg","areaServed":["East Tennessee","United States"],"address":{"@type":"PostalAddress","addressLocality":"Sevierville","addressRegion":"TN","addressCountry":"US"},"description":"Independent companion site for the Vols4Vets Veteran Resource Guide. Not the Department of Veterans Affairs."},{"@type":"WebSite","@id":"https://www.vols4vets.com/#website","url":"https://www.vols4vets.com/","name":"Vols4Vets Veteran Resource Guide","description":"Official-source first starting points for veterans and families.","inLanguage":"en","publisher":{"@id":"https://www.vols4vets.com/#organization"},"publishingPrinciples":"https://www.vols4vets.com/verification-policy","potentialAction":{"@type":"SearchAction","target":"https://www.vols4vets.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
+  <style>
+.home-width {width:min(1100px,calc(100% - 2rem));margin-inline:auto}
+.home-emergency{background:#6b1212;color:#fff;font-size:.94rem}
+.home-emergency-inner,.home-header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem 1rem;padding-block:.25rem}
+.home-emergency-links{display:flex;flex-wrap:wrap;gap:0 1rem}
+.home-emergency a,.home-header nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2rem}
+.home-emergency a:focus-visible,.home-header a:focus-visible,.home-local a:focus-visible{outline-color:#ffd78d}
+.home-header{color:#fff;background:#16302a;border-bottom:1px solid #3c554a}
+.home-header-inner{justify-content:space-between;min-height:65px}
+.home-header nav{display:flex;flex-wrap:wrap;gap:0 1rem}
+.home-header nav a{text-decoration:none}
+.home-header nav a:hover{text-decoration:underline}
+.home-intro{color:#fff;background:radial-gradient(ellipse at 100% 0,#315340 0,transparent 68%),#16302a;padding-block:clamp(1.5rem,4vw,3.8rem)}
+.home-kicker{margin:0 0 .4rem;font-size:.82rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.home-intro .home-kicker,.home-local .home-kicker{color:#f6d6a2}
+.home-main h1,.home-main h2{font-family:var(--font-display);line-height:1.06;margin:0;letter-spacing:-.025em}
+.home-main h1{font-size:clamp(2.15rem,6vw,4.25rem);max-width:22ch;color:#fff}
+.home-main h2{font-size:clamp(1.62rem,3.7vw,2.5rem);color:inherit}
+.home-lead{font-size:clamp(1rem,2vw,1.2rem);max-width:53ch;margin:.7rem 0 1.15rem;color:#eff2eb}
+.home-query{display:flex;gap:.4rem;max-width:34rem;margin:0}
+.home-query input,.home-query button{font:inherit;min-height:48px;border-radius:.4rem}
+.home-query input{width:100%;min-width:0;border:1px solid #fff;padding:.6rem .75rem;background:#fff;color:#182a22}
+.home-query button{padding:.5rem 1rem;border:1px solid #ffdca5;background:#ffdca5;color:#262015;font-weight:750}
+.home-query button:hover{background:#fff}
+.home-query input:focus-visible,.home-query button:focus-visible{outline-color:#fff}
+.home-needs,.home-more{padding-block:clamp(1.4rem,4vw,3.2rem)}
+.home-section-top{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:.9rem}
+.home-text-link,.home-need a,.home-more a,.home-local a{text-underline-offset:.2rem;font-weight:700}
+.home-text-link,.home-need a,.home-more-links a,.home-local-links a{display:inline-flex;align-items:center;gap:.25rem;min-height:44px}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.home-need{background:#fffcf6;border:1px solid #d8d0c2;border-radius:.65rem;border-top:3px solid #3c6a54;padding:.8rem 1rem .45rem;display:flex;flex-direction:column}
+.home-need-priority{border-top-color:#8b1e1e}
+.home-need h3{font-size:1.12rem;line-height:1.25;margin:0;color:#16302a}
+.home-need p{margin:.35rem 0 .1rem;line-height:1.45;color:#34463c;flex-grow:1}
+.home-need a,.home-more a,.home-text-link{color:#194c35}
+.home-need-priority a:first-of-type{color:#6b1212}
+.home-need-priority .home-secondary-link{font-size:.94rem}
+.home-local{background:#1e3b30;color:#fff;padding-block:clamp(1.25rem,3vw,2.5rem)}
+.home-local-inner{display:grid;grid-template-columns:1.3fr 1fr;gap:.65rem 2rem;align-items:center}
+.home-local p:last-child{max-width:52ch;margin:.55rem 0 0;color:#eef0e8}
+.home-local-links{display:grid}
+.home-more-links{display:flex;flex-wrap:wrap;column-gap:1.2rem}
+.home-sources{border-top:1px solid #cfc6b8;color:#34463c;font-size:.95rem;margin-top:.75rem;padding-top:.35rem;max-width:75ch}
+.home-sources p{margin:.45rem 0}
+@media(max-width:780px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.home-grid,.home-local-inner{grid-template-columns:1fr}.home-header nav{gap:0 .65rem}.home-header .brand-mark{width:36px;height:36px;flex-basis:36px}.home-header-inner{gap:0 .6rem}.home-emergency-inner{row-gap:0}.home-emergency-links{gap:0 .7rem}.home-width{width:calc(100% - 1.5rem)}.home-need{padding-top:.65rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
   <script defer src="/site.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="crisis-bar" role="region" aria-label="Veteran crisis help">
-  <div class="crisis-inner">
-    <p class="crisis-copy"><strong>Veteran in crisis or worried about one?</strong> Call 988, then press 1. Text 838255. If there is immediate danger, call 911.</p>
-    <div class="crisis-actions">
-      <a class="crisis-btn" href="tel:988">Call 988, then press 1</a>
-      <a class="crisis-btn" href="sms:838255">Text 838255</a>
-      <a class="crisis-btn crisis-btn-911" href="tel:911">Call 911 if in immediate danger</a>
+<aside class="home-emergency" aria-label="Immediate help">
+  <div class="home-width home-emergency-inner">
+    <strong>Veterans Crisis Line</strong>
+    <div class="home-emergency-links">
+      <a href="tel:988">Call 988, then press 1</a>
+      <a href="sms:838255">Text 838255</a>
+      <a href="https://www.veteranscrisisline.net/get-help-now/chat/">Chat</a>
+      <a href="tel:911">Immediate danger: call 911</a>
     </div>
   </div>
-</div>
-<header class="site-header">
-  <div class="nav-wrap">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="/brand-mark.webp" alt="Vols4Vets" width="46" height="46">
-      <span class="brand-text"><span class="brand-name">Vols4Vets</span><span class="brand-tag">Veteran Resource Guide</span></span>
+</aside>
+<header class="home-header">
+  <div class="home-width home-header-inner">
+    <a class="brand" href="/" aria-label="Vols4Vets home">
+      <img class="brand-mark" src="/brand-mark.webp" alt="" width="46" height="46">
+      <span class="brand-name">Vols4Vets</span>
     </a>
-    <form class="header-search" action="/search" method="get" role="search">
-      <label class="sr-only" for="nav-search">Search resources</label>
-      <input id="nav-search" name="q" type="search" placeholder="Search DD214, VA, housing, jobs…">
-      <button type="submit">Search</button>
-    </form>
-    <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-nav-toggle>Menu</button>
-    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-      <a href="/find-my-next-step">Start</a>
-      <a href="/search">Search</a>
+    <nav aria-label="Main navigation">
       <a href="/resources">Resources</a>
-      <a href="/sections">Book sections</a>
-      <a href="/sections/east-tennessee-and-the-smokies">East Tennessee</a>
+      <a href="/sections">Book guide</a>
       <a href="/about">About</a>
-      <a class="nav-cta" href="/find-my-next-step">Find my next step</a>
     </nav>
   </div>
 </header>
-<main id="main">
-  <section class="hero home-photo-hero">
-    <div class="container">
-      <p class="hero-kicker">Living companion to the printed guide</p>
-      <h1>Find the next official door.</h1>
-      <p class="lead">East Tennessee roots. National reach. Find official starting points, phone numbers and chapter updates for the Vols4Vets Veteran Resource Guide. This independent companion is not the VA. Check source dates and confirm details with the provider before acting.</p>
-      <ul class="trust-chips">
-        <li>Independent</li>
-        <li>Official sources first</li>
-        <li>Not the VA</li>
-      </ul>
-      <div class="actions hero-actions">
-        <a class="button button-large" href="/find-my-next-step">Find my starting point</a>
-        <a class="button button-secondary" href="/sections/start-here-when-it-is-urgent">Start urgent help</a>
-      </div>
-      <p class="meta-date">Last full public source pass: 9 October 2026</p>
-      <div class="home-source-note" role="note" aria-label="October 25 official source check">
-        <p><strong>Official-source check — October 25, 2026:</strong> For Veterans in crisis, call <a href="tel:988">988</a> and press 1 or text <a href="sms:838255">838255</a>. For VA health care, review <a href="https://www.va.gov/health-care/eligibility/">official eligibility</a> and <a href="https://www.va.gov/health-care/how-to-apply/">how to apply</a>. Eligibility depends on your service and circumstances; VA makes the decision. These links were checked separately from the full site review.</p>
-      </div>
-    </div>
-  </section>
-  <section class="section search-strip">
-    <div class="container">
-      <form action="/search" method="get" class="search-form home-search" role="search">
-        <label class="sr-only" for="home-search">Search resources</label>
-        <input id="home-search" name="q" type="search" placeholder="Search crisis, DD214, VA.gov, caregivers, discounts, East Tennessee or records">
-        <button class="button" type="submit">Search resources</button>
+<main id="main" class="home-main">
+  <section class="home-intro">
+    <div class="home-width">
+      <p class="home-kicker">Independent guide for U.S. veterans and families</p>
+      <h1>Find the help you need after serving.</h1>
+      <p class="home-lead">Get to the official source for benefits, care, records or help near you. No account or private information needed here.</p>
+      <form action="/search" method="get" class="home-query" role="search">
+        <label class="sr-only" for="home-search">Search veterans resources</label>
+        <input id="home-search" name="q" type="search" placeholder="Try DD214, VA claim or housing" required>
+        <button type="submit">Search</button>
       </form>
     </div>
   </section>
-  <section class="section home-paths">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Clear paths</p>
-        <h2>Pick the lane that matches today.</h2>
-        <p>Use the companion pages to choose the right official source before you call, drive, apply or send records.</p>
-      </div>
-      <div class="grid grid-3 route-grid">
-        <article class="card route-card card-critical">
-          <span class="route-icon" aria-hidden="true">!</span>
-          <h3>Urgent help</h3>
-          <p>Crisis, homelessness, emergency communication and cannot-wait needs.</p>
-          <a class="button" href="/sections/start-here-when-it-is-urgent">Start urgent help</a>
-        </article>
-        <article class="card route-card">
-          <span class="route-icon" aria-hidden="true">?</span>
-          <h3>Find my starting point</h3>
-          <p>Answer a few questions and get a practical next path. Nothing is submitted.</p>
-          <a class="button" href="/find-my-next-step">Open the tool</a>
-        </article>
-        <article class="card route-card">
-          <span class="route-icon" aria-hidden="true">#</span>
-          <h3>Browse by section</h3>
-          <p>Use the book structure to find the update page for your chapter.</p>
-          <a class="button" href="/sections">Browse sections</a>
-        </article>
-        <article class="card route-card card-local">
-          <span class="route-icon" aria-hidden="true">ET</span>
-          <h3>East Tennessee</h3>
-          <p>Sevier County, the Smokies, clinics, offices, local help and local offers.</p>
-          <a class="button" href="/sections/east-tennessee-and-the-smokies">Open East Tennessee</a>
-        </article>
-        <article class="card route-card">
-          <span class="route-icon" aria-hidden="true">$</span>
-          <h3>Discounts and travel</h3>
-          <p>Verify military discounts, travel, parks, tickets and Veterans Day offers.</p>
-          <a class="button" href="/sections/discounts-travel-parks-recreation-and-veterans-day-deals">Open discounts</a>
-        </article>
-        <article class="card route-card">
-          <span class="route-icon" aria-hidden="true">VA</span>
-          <h3>Records and VA starting points</h3>
-          <p>VA.gov, DD214, enrollment, claims starting points and official caution.</p>
-          <a class="button" href="/records-dd214-and-account-access">Start with records</a>
-        </article>
-        <article class="card route-card">
-          <span class="route-icon" aria-hidden="true">F</span>
-          <h3>Family and caregivers</h3>
-          <p>Support for spouses, caregivers, survivors and Gold Star families.</p>
-          <a class="button" href="/sections/family-caregivers-survivors-and-gold-star-families">Open family help</a>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="section section-soft">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Book sections</p>
-        <h2>All 11 companion sections.</h2>
-      </div>
-      <div class="grid grid-3 compact-links">
-        <a class="link-item" href="/sections/start-here-when-it-is-urgent"><span class="section-num">01</span>Start Here When It Is Urgent<span>Someone needs help now and does not know which first door is safe.</span></a>
-        <a class="link-item" href="/sections/active-duty-guard-and-reserve"><span class="section-num">02</span>Active Duty, Guard and Reserve<span>The person is still serving and needs help before discharge, during PCS, deployment or family strain.</span></a>
-        <a class="link-item" href="/sections/transitioning-out"><span class="section-num">03</span>Transitioning Out<span>The clock is running and missed steps can create avoidable problems.</span></a>
-        <a class="link-item" href="/sections/veterans"><span class="section-num">04</span>Veterans<span>The person already left service and needs a clean route into benefits, care, jobs or records.</span></a>
-        <a class="link-item" href="/sections/retired-military"><span class="section-num">05</span>Retired Military<span>The person finished a military career and needs pay, health coverage and family paperwork.</span></a>
-        <a class="link-item" href="/sections/family-caregivers-survivors-and-gold-star-families"><span class="section-num">06</span>Family, Caregivers, Survivors and Gold Star Families<span>The household needs help and the veteran may not be the one making the call.</span></a>
-        <a class="link-item" href="/sections/housing-money-legal-starting-points-and-state-benefits"><span class="section-num">07</span>Housing, Money, Legal Starting Points and State Benefits<span>The person needs help before housing, debt, paperwork or state benefit questions become worse.</span></a>
-        <a class="link-item" href="/sections/jobs-school-training-and-business"><span class="section-num">08</span>Jobs, School, Training and Business<span>The person wants work, school, training or a business path that starts in the right place.</span></a>
-        <a class="link-item" href="/sections/discounts-travel-parks-recreation-and-veterans-day-deals"><span class="section-num">09</span>Discounts, Travel, Parks, Recreation and Veterans Day Deals<span>The person wants savings without stale lists and fine-print surprises.</span></a>
-        <a class="link-item" href="/sections/overseas-oconus-and-returning-home"><span class="section-num">10</span>Overseas, OCONUS and Returning Home<span>The person is outside the United States or coming home and needs the right route back into the system.</span></a>
-        <a class="link-item" href="/sections/east-tennessee-and-the-smokies"><span class="section-num">11</span>East Tennessee and the Smokies<span>The national guide keeps its local roots and gives East Tennessee readers a safe local starting point.</span></a>
-      </div>
-    </div>
-  </section>
-  <section class="local-band">
-    <div class="container split">
+  <section class="home-width home-needs" aria-labelledby="needs-heading">
+    <div class="home-section-top">
       <div>
-        <p class="eyebrow">East Tennessee</p>
-        <h2>Sevier County, Knoxville, Mountain Home VA and the Smokies.</h2>
-        <p>National resources stay useful anywhere. Local pages give a safe first office when the reader is here.</p>
+        <p class="home-kicker">Start with what matters today</p>
+        <h2 id="needs-heading">What do you need help with?</h2>
       </div>
-      <div class="actions">
-        <a class="button" href="/sections/east-tennessee-and-the-smokies">Open East Tennessee</a>
-        <a class="button button-secondary" href="/east-tennessee-veteran-resources">Local resource list</a>
+      <a class="home-text-link" href="/find-my-next-step">Not sure? Find my next step</a>
+    </div>
+    <div class="home-grid">
+      <article class="home-need"><h3>Get VA health care</h3><p>Find out if you qualify and what you’ll need to apply.</p><a href="https://www.va.gov/health-care/how-to-apply/">Apply for VA health care <span aria-hidden="true">↗</span></a></article>
+      <article class="home-need"><h3>Get help with a VA claim</h3><p>Find a VA-accredited representative. Accredited Veterans Service Organization (VSO) help is free.</p><a href="https://www.va.gov/get-help-from-accredited-representative/">Find accredited claim help <span aria-hidden="true">↗</span></a></article>
+      <article class="home-need"><h3>Replace a DD214 or find records</h3><p>Request discharge papers and other military service records.</p><a href="https://www.va.gov/records/get-military-service-records/">Request military records <span aria-hidden="true">↗</span></a></article>
+      <article class="home-need home-need-priority"><h3>At risk of losing housing?</h3><p>Reach VA’s free, confidential housing support 24/7.</p><a href="tel:18774243838">Call 877-424-3838</a> <a class="home-secondary-link" href="https://department.va.gov/homeless/nationalcallcenter/">Official housing help <span aria-hidden="true">↗</span></a></article>
+      <article class="home-need"><h3>Find work or go to school</h3><p>Start with VA education, training and career support.</p><a href="https://www.va.gov/careers-employment/">Find career help <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="https://www.va.gov/education/">Explore education benefits <span aria-hidden="true">↗</span></a></article>
+      <article class="home-need"><h3>Help a veteran or their family</h3><p>Find benefits for spouses, dependents, survivors and caregivers.</p><a href="https://www.va.gov/family-and-caregiver-benefits/">Find VA family and caregiver benefits <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
+  <section class="home-local" aria-labelledby="local-heading">
+    <div class="home-width home-local-inner">
+      <div><p class="home-kicker">Nationwide</p><h2 id="local-heading">Find help near you</h2><p>Use the VA locator to look up nearby facilities by city, state or ZIP code. State veterans offices are a separate place to ask about state benefits.</p></div>
+      <div class="home-local-links">
+        <a href="https://www.va.gov/find-locations/">Find VA locations <span aria-hidden="true">↗</span></a>
+        <a href="https://www.mass.gov/info-details/finding-state-veteran-service-office-or-department-outside-of-massachusetts">Find your state veterans office <span aria-hidden="true">↗</span></a>
+        <a href="/sections/east-tennessee-and-the-smokies">East Tennessee and the Smokies</a>
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Trust</p>
-        <h2>What this site is, and is not.</h2>
-      </div>
-      <div class="identity-grid">
-        <div class="notice">
-          <h3>What Vols4Vets is</h3>
-          <p>An independent, veteran-owned companion site for the Vols4Vets Veteran Resource Guide. It helps you find the right official door. Based in Sevierville, Tennessee.</p>
-        </div>
-        <div class="notice notice-danger">
-          <h3>What Vols4Vets is not</h3>
-          <p>Not the VA. Not a crisis line, law firm, medical provider, benefits office or accredited claims representative. Official sources control rules, eligibility, forms, deadlines and decisions.</p>
-        </div>
-      </div>
+  <section class="home-width home-more" aria-labelledby="more-heading">
+    <h2 id="more-heading">More ways to find an answer</h2>
+    <div class="home-more-links">
+      <a href="/resources">Browse all resources</a>
+      <a href="/sections">Explore all 11 book sections</a>
+      <a href="/sections/overseas-oconus-and-returning-home">Get help overseas</a>
+      <a href="/sections/discounts-travel-parks-recreation-and-veterans-day-deals">Find travel and discounts</a>
     </div>
-  </section>
-  <section class="cta-band">
-    <div class="container split">
-      <div>
-        <h2>Use official sources before you act.</h2>
-        <p>Vols4Vets.com helps you find the right door. The official source controls the rule, form, deadline and decision.</p>
-      </div>
-      <div class="actions">
-        <a class="button" href="/resources-crisis-support">Urgent help</a>
-        <a class="button button-secondary" href="/correction-request">Report a wrong number</a>
-      </div>
+    <div class="home-sources">
+      <p><strong>Go to the source for current details.</strong> Links marked ↗ take you to an official site. The agencies that run these programs set eligibility, deadlines and requirements. Featured official sources checked <time datetime="2026-12-17">December 17, 2026</time>. That date does not cover every guide page.</p>
+      <p>Vols4Vets is independent and is not the VA. <a href="/verification-policy">How we verify sources</a> · <a href="/correction-request">Report a broken link or outdated information</a></p>
     </div>
   </section>
 </main>
