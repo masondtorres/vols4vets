@@ -1,7 +1,7 @@
 const { createHmac } = require('node:crypto');
 
 const home = 'https://www.vols4vets.com';
-const pdf = home + '/downloads/vols4vets-quick-help.pdf';
+const pdf = home + '/downloads/vols4vets-quick-help.pdf?v=field-guide';
 const origins = new Set([home, 'https://vols4vets.com']);
 const hostnames = new Set(['www.vols4vets.com', 'vols4vets.com']);
 const address = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9.-]{0,188}[A-Za-z0-9])?\.[A-Za-z]{2,63}$/;

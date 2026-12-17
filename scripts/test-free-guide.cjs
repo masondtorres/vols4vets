@@ -38,7 +38,7 @@ async function call(method, opts={}) {
       mailCalls++;
       assert.match(b.text,/Example Reader/);
       assert.deepEqual(b.to, ['test@example.com']);
-      assert.equal(b.attachments[0].path,'https://www.vols4vets.com/downloads/vols4vets-quick-help.pdf');
+      assert.equal(b.attachments[0].path,'https://www.vols4vets.com/downloads/vols4vets-quick-help.pdf?v=field-guide');
       assert.match(options.headers['Idempotency-Key'], /^vols4vets-guide\/[a-f0-9]{64}$/);
       if (key) assert.equal(options.headers['Idempotency-Key'], key);
       key = options.headers['Idempotency-Key'];
