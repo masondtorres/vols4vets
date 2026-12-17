@@ -123,14 +123,15 @@ body{background:var(--home-paper)}
     <h1 id="topic-title">Free resources</h1>
     <p class="home-lead">Keep one page handy for the day you, or someone you know, needs an official place to start.</p>
   </div></section>
-  <div class="home-width guide-content"><div><div class="v4-pdf"><strong>Quick help for veterans and families</strong><p>One page with official numbers and links for housing, care, claims and military records.</p><a href="/downloads/vols4vets-quick-help.pdf" download>Download the free quick-help PDF <span aria-hidden="true">&nbsp;↓</span></a></div>
+  <div class="home-width guide-content"><div><div class="v4-pdf"><strong>Quick help for veterans and families</strong><p>One page with official numbers and links for housing, care, claims and military records.</p><a id="guide-download-fallback" href="/downloads/vols4vets-quick-help.pdf" download>Download the free quick-help PDF <span aria-hidden="true">&nbsp;↓</span></a></div>
 <section id="email-guide-option" hidden>
-<h2>Prefer a copy in your inbox?</h2>
-<button id="email-guide-open" class="home-next" type="button">Email me the free guide</button>
-<form id="email-guide-form" method="post" action="/api/free-guide" hidden>
+<h2>Get the free PDF</h2>
+<form id="email-guide-form" method="post" action="/api/free-guide">
+<label for="guide-name">Your name</label>
+<input id="guide-name" type="text" autocomplete="name" name="name" maxlength="100" required>
 <label for="guide-email">Email address</label>
 <input id="guide-email" type="email" autocomplete="email" name="email" maxlength="254" required aria-describedby="guide-email-use">
-<p id="guide-email-use">We use this address to send the PDF. It won’t sign you up for updates. <a href="/privacy-safety">Privacy and safety</a></p>
+<p id="guide-email-use">We keep a record of your request and email you the PDF. No newsletter signup. <a href="/privacy-safety">Privacy and safety</a></p>
 <div id="guide-verification"></div>
 <button class="home-next" type="submit" disabled>Send me the PDF</button>
 </form>

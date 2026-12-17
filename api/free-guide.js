@@ -24,8 +24,9 @@ module.exports = async (req, res) => {
   if (!Number.isFinite(Number(req.headers['content-length'])) || Number(req.headers['content-length']) > 3200) {
     return res.status(413).json({ error: 'size' });
   }
-  const { email, token } = req.body || {};
-  if (typeof email !== 'string' || email.length > 254 || !address.test(email.trim()) ||
+  const { name, email, token } = req.body || {};
+  if (typeof name !== 'string' || !name.trim() || name.length > 100 || /[\u0000-\u001f\u007f]/.test(name) ||
+      typeof email !== 'string' || email.length > 254 || !address.test(email.trim()) ||
       typeof token !== 'string' || !token || token.length > 2048) return res.status(400).json({ error: 'field' });
 
   try {
@@ -43,19 +44,31 @@ module.exports = async (req, res) => {
     const recipient = email.trim();
     const key = createHmac('sha256', TURNSTILE_SECRET_KEY)
       .update(recipient.toLowerCase() + '|' + new Date().toISOString().slice(0, 10)).digest('hex');
-    const sent = await fetch('https://api.resend.com/emails', {
+    const send = (keyPrefix, message) => fetch('https://api.resend.com/emails', {
       method: 'POST', headers: {
         'Authorization': 'Bearer ' + RESEND_API_KEY, 'Content-Type': 'application/json',
-        'Idempotency-Key': 'vols4vets-guide/' + key
-      }, body: JSON.stringify({
-        from: FREE_GUIDE_FROM, to: [recipient], reply_to: 'vols4vets@gmail.com',
+        'Idempotency-Key': keyPrefix + '/' + key
+      }, body: JSON.stringify({ from: FREE_GUIDE_FROM, ...message }), signal: AbortSignal.timeout(4500)
+    });
+    const sent = await send('vols4vets-guide', {
+        to: [recipient], reply_to: 'vols4vets@gmail.com',
         subject: 'Your Vols4Vets quick-help guide',
-        text: 'Here is the free guide you requested. It is attached, and you can also download it at ' + pdf +
+        text: 'Hi ' + name.trim() + ',\n\nHere is the free guide you requested. It is attached, and you can also download it at ' + pdf +
               '\n\nYou can forward the guide to someone who needs it. You have not been signed up for a mailing list.\n\nVols4Vets',
         attachments: [{ filename: 'vols4vets-quick-help.pdf', path: pdf }]
-      }), signal: AbortSignal.timeout(6500)
     });
     if (!sent.ok || !(await sent.json()).id) return res.status(503).json({ error: 'unavailable' });
+    try {
+      const receipt = await send('vols4vets-guide-request', {
+      to: ['vols4vets@gmail.com'], subject: 'Vols4Vets free resource request',
+      text: 'Name: ' + name.trim() + '\nEmail: ' + recipient +
+        '\n\nThis visitor requested the free PDF. No newsletter consent was collected.'
+    });
+    // Delivery was accepted first: do not claim the visitor copy failed if the internal record failed.
+      if (!receipt.ok || !(await receipt.json()).id) console.warn('Free guide record unavailable');
+    } catch {
+      console.warn('Free guide record unavailable');
+    }
     return res.status(200).json({ accepted: true });
   } catch {
     return res.status(503).json({ error: 'unavailable' });

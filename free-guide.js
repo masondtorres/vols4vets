@@ -1,7 +1,8 @@
 (async () => {
   const option = document.getElementById('email-guide-option');
   if (!option) return;
-  const trigger = document.getElementById('email-guide-open');
+  const fallback = document.getElementById('guide-download-fallback');
+  const name = document.getElementById('guide-name');
   const form = document.getElementById('email-guide-form');
   const status = document.getElementById('email-guide-status');
   const email = document.getElementById('guide-email');
@@ -11,16 +12,14 @@
     const config = await fetch('/api/free-guide', { cache: 'no-store' }).then(res => res.json());
     if (!config.enabled || typeof config.siteKey !== 'string' || !config.siteKey) return;
     option.hidden = false;
-    trigger.addEventListener('click', () => {
-      trigger.hidden = true;
-      form.hidden = false;
-      email.focus();
+    fallback.hidden = true;
+    form.addEventListener('focusin', () => {
       if (loading) return;
       loading = true;
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
-      const failed = () => { status.textContent = 'Email is unavailable right now. You can still download the PDF above.'; };
+      const failed = () => { fallback.hidden = false; status.textContent = 'Email is unavailable right now. You can still download the PDF above.'; };
       script.onerror = failed;
       script.onload = () => {
         if (!window.turnstile) return failed();
@@ -43,12 +42,14 @@
       status.textContent = 'Sending your guide…';
       try {
         const res = await fetch('/api/free-guide', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email.value, token }), signal: AbortSignal.timeout(14000) });
+          body: JSON.stringify({ name: name.value, email: email.value, token }), signal: AbortSignal.timeout(14000) });
         if (!res.ok || !(await res.json()).accepted) throw new Error();
         form.hidden = true;
         email.value = '';
-        status.textContent = 'Check your inbox for the guide. If you don’t see it, check spam or download the PDF above.';
+        name.value = '';
+        status.textContent = 'Check your inbox for the guide. If you don’t see it, check spam.';
       } catch {
+        fallback.hidden = false;
         status.textContent = 'We couldn’t send it. Try again in a moment or download the PDF above.';
         token = null;
         if (widget !== undefined) window.turnstile.reset(widget);

@@ -9,3 +9,6 @@
 #email-guide-option input { display: block; box-sizing: border-box; width: min(100%, 28rem); min-height: 44px; font: inherit; padding: .5rem; border: 1px solid #6b625a; border-radius: .35rem; }
 #email-guide-option button { font: inherit; font-weight: 700; text-align: left; }
 #email-guide-option button:disabled { opacity: .62; cursor: default; }
+
+#guide-download-fallback[hidden] { display: none; }
+#guide-name { margin-bottom: 1rem; }
