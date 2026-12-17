@@ -83,35 +83,32 @@ body{background:var(--home-paper)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
   <script defer src="/site.js"></script>
+  <link rel="stylesheet" href="/field-guide.css?v=20261217">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<aside class="home-emergency" aria-label="Immediate help">
-  <div class="home-width home-emergency-inner">
+<aside class="v4-urgent" aria-label="Veterans Crisis Line">
+  <div class="v4-wrap">
     <strong>Veterans Crisis Line</strong>
-    <div class="home-emergency-links">
-      <a href="tel:988">Call 988, then press 1</a>
-      <a href="sms:838255">Text 838255</a>
-      <a href="https://www.veteranscrisisline.net/get-help-now/chat/">Chat</a>
-      <a href="tel:911">Immediate danger: call 911</a>
-    </div>
+    <a href="tel:988">Call 988, then press 1</a>
+    <a href="sms:838255">Text 838255</a>
+    <a href="https://www.veteranscrisisline.net/get-help-now/chat/">Crisis chat</a>
+    <a href="tel:911">Immediate danger: 911</a>
   </div>
 </aside>
-<header class="home-header">
-  <div class="home-width home-header-inner">
-    <a class="brand" href="/" aria-label="Vols4Vets home">
-      <img class="brand-mark" src="/favicon.svg?v=v4v-orange" alt="" width="42" height="42">
-      <span class="brand-name">Vols4Vets</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="/veteran-housing">Housing</a>
-      <a href="/veteran-health-care">VA health care</a>
-      <a href="/veteran-claims">Claims</a>
-      <a href="/military-records">DD214 &amp; records</a>
-      <a href="/veteran-jobs-and-school">Jobs &amp; school</a>
-      <a href="/veteran-family-and-caregivers">Family &amp; caregivers</a>
+<aside class="v4-housing" aria-label="Urgent housing help">
+  <div class="v4-wrap"><strong>Need a safe place tonight?</strong><a href="tel:+18774243838">VA housing: 877-424-3838</a></div>
+</aside>
+<header class="v4-header">
+  <div class="v4-wrap v4-head">
+    <a class="v4-brand" href="/" aria-label="Vols4Vets home"><img src="/favicon.svg?v=v4v-orange" width="37" height="37" alt=""><span>Vols4Vets</span></a>
+    <nav class="v4-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/resources">Find help</a>
       <a href="/help-near-you">Help near you</a>
-      <a class="home-books-button" href="/books" aria-current="page">Books</a>
+      <a href="/sections">Free guides</a>
+      <a href="/books" aria-current="page">Books</a>
+      <a href="/get-the-guide" class="v4-free">Free resources</a>
+      <a href="/search">Search</a>
     </nav>
   </div>
 </header>
@@ -121,7 +118,8 @@ body{background:var(--home-paper)}
       <div>
         <p class="home-marker">Vols4Vets</p>
         <h1 id="book-title">Books</h1>
-        <p class="home-lead">Our books for veterans and their families are in development. Purchase links will appear here as each book is published.</p>
+        <p class="home-lead">Coming soon. We’ll post purchase links here when the books are available.</p>
+        <p><a class="home-next" href="/get-the-guide#request-book">Request a book or topic <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
@@ -147,7 +145,9 @@ body{background:var(--home-paper)}
           <li><a href="/find-my-next-step">Find my next step</a></li>
           <li><a href="/search">Search</a></li>
           <li><a href="/resources">Resources</a></li>
-          <li><a href="/sections">Book sections</a></li>
+          <li><a href="/sections">Free guides</a></li>
+          <li><a href="/books">Books</a></li>
+          <li><a href="/get-the-guide">Free resources</a></li>
           <li><a href="/sections/start-here-when-it-is-urgent">Urgent help</a></li>
         </ul>
       </div>

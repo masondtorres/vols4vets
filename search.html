@@ -20,39 +20,31 @@
   <script defer src="/resources-seed-expanded.js"></script>
   <script defer src="/site.js"></script>
   <script defer src="/search.js?v=20261123-ux3"></script>
+  <link rel="stylesheet" href="/field-guide.css?v=20261217">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="crisis-bar" role="region" aria-label="Veteran crisis help">
-  <div class="crisis-inner">
-    <p class="crisis-copy"><strong>Veteran in crisis or worried about one?</strong> Call 988, then press 1. Text 838255. If there is immediate danger, call 911.</p>
-    <div class="crisis-actions">
-      <a class="crisis-btn" href="tel:988">Call 988, then press 1</a>
-      <a class="crisis-btn" href="sms:838255">Text 838255</a>
-      <a class="crisis-btn crisis-btn-911" href="tel:911">Call 911 if in immediate danger</a>
-    </div>
+<aside class="v4-urgent" aria-label="Veterans Crisis Line">
+  <div class="v4-wrap">
+    <strong>Veterans Crisis Line</strong>
+    <a href="tel:988">Call 988, then press 1</a>
+    <a href="sms:838255">Text 838255</a>
+    <a href="https://www.veteranscrisisline.net/get-help-now/chat/">Crisis chat</a>
+    <a href="tel:911">Immediate danger: 911</a>
   </div>
-</div>
-<header class="site-header">
-  <div class="nav-wrap">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="/brand-mark.webp" alt="Vols4Vets" width="46" height="46">
-      <span class="brand-text"><span class="brand-name">Vols4Vets</span><span class="brand-tag">Veteran Resource Guide</span></span>
-    </a>
-    <form class="header-search" action="/search" method="get" role="search">
-      <label class="sr-only" for="nav-search">Search resources</label>
-      <input id="nav-search" name="q" type="search" placeholder="Search DD214, VA, housing, jobs…">
-      <button type="submit">Search</button>
-    </form>
-    <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-nav-toggle>Menu</button>
-    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-      <a href="/find-my-next-step">Start</a>
-      <a href="/search">Search</a>
-      <a href="/resources">Resources</a>
-      <a href="/sections">Book sections</a>
-      <a href="/sections/east-tennessee-and-the-smokies">East Tennessee</a>
-      <a href="/about">About</a>
-      <a class="nav-cta" href="/find-my-next-step">Find my next step</a>
+</aside>
+<aside class="v4-housing" aria-label="Urgent housing help">
+  <div class="v4-wrap"><strong>Need a safe place tonight?</strong><a href="tel:+18774243838">VA housing: 877-424-3838</a></div>
+</aside>
+<header class="v4-header">
+  <div class="v4-wrap v4-head">
+    <a class="v4-brand" href="/" aria-label="Vols4Vets home"><img src="/favicon.svg?v=v4v-orange" width="37" height="37" alt=""><span>Vols4Vets</span></a>
+    <nav class="v4-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/resources">Find help</a>
+      <a href="/help-near-you">Help near you</a>
+      <a href="/sections">Free guides</a>
+      <a href="/books">Books</a>
+      <a href="/search" aria-current="page">Search</a>
     </nav>
   </div>
 </header>
@@ -87,7 +79,9 @@
           <li><a href="/find-my-next-step">Find my next step</a></li>
           <li><a href="/search">Search</a></li>
           <li><a href="/resources">Resources</a></li>
-          <li><a href="/sections">Book sections</a></li>
+          <li><a href="/sections">Free guides</a></li>
+          <li><a href="/books">Books</a></li>
+          <li><a href="/get-the-guide">Free resources</a></li>
           <li><a href="/sections/start-here-when-it-is-urgent">Urgent help</a></li>
         </ul>
       </div>

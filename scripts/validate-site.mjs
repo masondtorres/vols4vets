@@ -36,7 +36,7 @@ for (const loc of locs) {
 }
 for (const file of htmlFiles) {
   const html = read(file);
-  if (!html.includes('Veteran in crisis or worried about one?')) fail.push('Missing crisis bar: ' + file);
+  if (!html.includes('aria-label="Veterans Crisis Line"') || !html.includes('href="tel:988"') || !html.includes('href="tel:+18774243838"')) fail.push('Missing crisis bar: ' + file);
   if (!html.includes('id="main-nav"')) fail.push('Missing main nav: ' + file);
   if (!html.includes('class="site-footer"')) fail.push('Missing footer: ' + file);
 }
