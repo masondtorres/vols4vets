@@ -6,7 +6,7 @@
   <title>Vols4Vets | Find Veterans Benefits, Care & Local Help Nationwide</title>
   <meta name="description" content="Find official help nationwide with VA health care, disability claims, military records, housing, jobs, education and family support. Independent. No account needed.">
   <link rel="canonical" href="https://www.vols4vets.com/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=v4v-orange" type="image/svg+xml">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/main.css?v=20261025-official-sources">
   <meta name="theme-color" content="#333333">
@@ -38,6 +38,14 @@ body{background:#fff}
 .home-header nav a:hover{text-decoration:underline}
 .home-header nav .home-books-button{background:var(--home-orange);color:#1d1d1d;border:1px solid #8b4100;padding-inline:.95rem;font-weight:800}
 .home-header nav .home-books-button:hover{background:#ff9d40}
+.home-jumps-wrap{background:#f8f7f4;border-top:1px solid #ece8e1;padding:.55rem 0}
+.home-header .home-jumps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem}
+.home-header .home-jumps a{justify-content:center;text-align:center;line-height:1.13;padding:.35rem .45rem;background:#fff;border:1px solid #928a80;border-radius:3px}
+.home-header .home-jumps a:hover{border-color:#8b4100;background:#fff1df}
+.home-main [id]{scroll-margin-top:1rem}
+@media(max-width:900px){.home-header .home-jumps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:580px){.home-header .home-jumps{grid-template-columns:repeat(3,minmax(0,1fr))}.home-header .home-jumps a{font-size:.93rem;padding-inline:.2rem}.home-header-inner nav{padding-block:.2rem}}
+@media(max-width:340px){.home-header .home-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .home-main{color:var(--home-ink)}
 .home-intro{border-bottom:1px solid var(--home-line);background:#f8f7f4}
 .home-intro .home-width{padding-block:clamp(1.5rem,5vw,3.7rem)}
@@ -100,6 +108,17 @@ body{background:#fff}
       <a href="/about">About</a>
     </nav>
   </div>
+  <div class="home-jumps-wrap">
+    <nav class="home-width home-jumps" aria-label="Jump to help on this page">
+      <a href="#housing">Housing</a>
+      <a href="#health-care">VA health care</a>
+      <a href="#claims">Claims</a>
+      <a href="#military-records">DD214 &amp; records</a>
+      <a href="#work-school">Jobs &amp; school</a>
+      <a href="#family-care">Family &amp; caregivers</a>
+      <a href="#nearby">Help near you</a>
+    </nav>
+  </div>
 </header>
 <main id="main" class="home-main">
   <section class="home-intro">
@@ -118,16 +137,16 @@ body{background:#fff}
     <section aria-labelledby="needs-heading">
       <h2 id="needs-heading">What do you need?</h2>
       <ul class="home-need-list">
-        <li><a href="tel:18774243838">Housing help now: 877-424-3838</a><a class="home-secondary-link" href="https://department.va.gov/homeless/nationalcallcenter/">VA housing help <span aria-hidden="true">↗</span></a><p>If you’re homeless or at risk of losing housing, you can reach the VA free and confidentially, 24/7.</p></li>
-        <li><a href="https://www.va.gov/health-care/how-to-apply/">Apply for VA health care <span aria-hidden="true">↗</span></a><p>See who qualifies and what you’ll need to apply.</p></li>
-        <li><a href="https://www.va.gov/get-help-from-accredited-representative/">Get help with a VA claim <span aria-hidden="true">↗</span></a><p>Find an accredited representative. Accredited Veterans Service Organization help is free.</p></li>
-        <li><a href="https://www.va.gov/records/get-military-service-records/">Get a DD214 or other military records <span aria-hidden="true">↗</span></a><p>Request a copy of your discharge papers or service records.</p></li>
-        <li><a href="https://www.va.gov/careers-employment/">Find work and training <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="https://www.va.gov/education/">Use education benefits <span aria-hidden="true">↗</span></a><p>Explore career services, the GI Bill and other education benefits.</p></li>
-        <li><a href="https://www.va.gov/family-and-caregiver-benefits/">Find help for families and caregivers <span aria-hidden="true">↗</span></a><p>See benefits for spouses, dependents, survivors and people caring for a veteran.</p></li>
+        <li id="housing"><a href="tel:18774243838">Housing help now: 877-424-3838</a><a class="home-secondary-link" href="https://department.va.gov/homeless/nationalcallcenter/">VA housing help <span aria-hidden="true">↗</span></a><p>If you’re homeless or at risk of losing housing, you can reach the VA free and confidentially, 24/7.</p></li>
+        <li id="health-care"><a href="https://www.va.gov/health-care/how-to-apply/">Apply for VA health care <span aria-hidden="true">↗</span></a><p>See who qualifies and what you’ll need to apply.</p></li>
+        <li id="claims"><a href="https://www.va.gov/get-help-from-accredited-representative/">Get help with a VA claim <span aria-hidden="true">↗</span></a><p>Find an accredited representative. Accredited Veterans Service Organization help is free.</p></li>
+        <li id="military-records"><a href="https://www.va.gov/records/get-military-service-records/">Get a DD214 or other military records <span aria-hidden="true">↗</span></a><p>Request a copy of your discharge papers or service records.</p></li>
+        <li id="work-school"><a href="https://www.va.gov/careers-employment/">Find work and training <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="https://www.va.gov/education/">Use education benefits <span aria-hidden="true">↗</span></a><p>Explore career services, the GI Bill and other education benefits.</p></li>
+        <li id="family-care"><a href="https://www.va.gov/family-and-caregiver-benefits/">Find help for families and caregivers <span aria-hidden="true">↗</span></a><p>See benefits for spouses, dependents, survivors and people caring for a veteran.</p></li>
       </ul>
       <a class="home-next" href="/find-my-next-step">Not sure where to start? Find your next step</a>
     </section>
-    <section class="home-aside" aria-labelledby="local-heading">
+    <section id="nearby" class="home-aside" aria-labelledby="local-heading">
       <h2 id="local-heading">Find help near you.</h2>
       <p>Look up VA facilities by city or ZIP code. Your state veterans office can help you find state benefits.</p>
       <ul class="home-local-links">
