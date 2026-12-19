@@ -8,6 +8,12 @@ import sys
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root/'scripts/localized-urgent-guides.json').read_text())
 site = 'https://www.vols4vets.com'
+reviewed_dates = {
+    'es': ('Contactos oficiales verificados el', '19 de diciembre de 2026'),
+    'de': ('Offizielle Kontaktangaben geprüft am', '19. Dezember 2026'),
+    'pt-br': ('Contatos oficiais verificados em', '19 de dezembro de 2026'),
+    'fr': ('Coordonnées officielles vérifiées le', '19 décembre 2026'),
+}
 routes = {
     'urgent-help': ('resources-crisis-support',0),
     'housing-help': ('homeless-veteran-help-east-tennessee',10),
@@ -41,10 +47,12 @@ def page(home, locale, slug, strings):
 <h2>{h[16]}</h2><p>{h[17]}</p>
 <p>{link('https://www.va.gov/find-locations/',c[18],'button button-secondary')}</p>
 <p>{link(path_part(locale,'urgent-help'),c[0],'button button-secondary')}</p>'''
+    verified_label, verified_date = reviewed_dates[locale]
     main = f'''<main id="main" class="localized-help"><section class="hero"><div class="container page-intro"><h1>{title}</h1></div></section>
 <section class="section"><div class="container content-narrow readable-stack">
 <div class="notice notice-danger">{h[1]}</div>
 {content}
+<p class="small">{verified_label} <time datetime="2026-12-19">{verified_date}</time>.</p>
 <p>{link(f'/{file}',c[19],'button button-secondary')}</p><p>{h[20]}</p>
 </div></section></main>'''
     doc = re.sub(r'<main id="main".*?</main>',main,home,count=1,flags=re.S)
