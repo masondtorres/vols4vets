@@ -83,6 +83,9 @@ for i, (route, language) in enumerate([('es','es'),('de','de'),('pt-br','pt-BR')
     output = re.sub(rf'(<a href="/{route}"[^>]*)(>)',r'\1 aria-current="page"\2',output,count=1)
     output = output.replace('<a class="brand" href="/"',f'<a class="brand" href="/{route}"')
     output = output.replace('</form>', f'</form>\n      <small class="v4v-language-note">{escape(notes[i])}</small>',1)
+    output = output.replace('href="/resources-crisis-support"', f'href="/{route}/urgent-help"')
+    output = output.replace('href="/sections/start-here-when-it-is-urgent"', f'href="/{route}/urgent-help"')
+    output = output.replace('href="/homeless-veteran-help-east-tennessee"', f'href="/{route}/housing-help"')
     destination = root / f'{route}.html'
     if '--check' in sys.argv:
         assert destination.read_text() == output, f'{destination.name} needs regeneration'
