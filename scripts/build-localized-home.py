@@ -10,7 +10,7 @@ source = (root / 'index.html').read_text()
 catalog = dict()
 for i, line in enumerate((root / 'scripts/localized-home.tsv').read_text().splitlines(), 1):
     english, *localized = line.split('\t')
-    assert len(localized) == 3 and all(localized), f'Untranslated line {i}'
+    assert len(localized) == 4 and all(localized), f'Untranslated line {i}'
     assert english not in catalog, f'Duplicate source line {i}'
     catalog[english] = localized
 
@@ -18,6 +18,7 @@ notes = [
     'Esta página está en español. Algunos recursos, formularios y sitios oficiales enlazados están en inglés. Para buscar en el sitio, usa términos en inglés.',
     'Diese Startseite ist auf Deutsch. Einige verlinkte Ressourcen, Formulare und offizielle Websites sind auf Englisch. Verwenden Sie englische Suchbegriffe für die Website-Suche.',
     'Esta página está em português. Alguns recursos, formulários e sites oficiais nos links estão em inglês. Para pesquisar no site, use termos em inglês.',
+    'Cette page est en français. Certains guides, formulaires et sites officiels accessibles par les liens sont en anglais. Utilisez des termes anglais pour rechercher sur le site.',
 ]
 unchanged = {'Vols4Vets', 'Knoxville', 'Mountain Home VA', '.', '·', '↗'}
 lines = source.splitlines(keepends=True)
@@ -57,7 +58,7 @@ class SourceTranslation(HTMLParser):
 
     def handle_data(self, text):
         key = text.strip()
-        if self.skip or not key or key in unchanged or key in {'EN','ES','DE','PT-BR'}:
+        if self.skip or not key or key in unchanged or key in {'EN','ES','DE','PT-BR','FR'}:
             return
         if key not in catalog:
             raise ValueError(f'Homepage text missing translations: {key!r}')
@@ -69,7 +70,7 @@ class SourceTranslation(HTMLParser):
         suffix = len(raw)-len(raw.rstrip())
         self.subs.append((start+prefix,end-suffix,escape(catalog[key][self.locale], quote=False)))
 
-for i, (route, language) in enumerate([('es','es'),('de','de'),('pt-br','pt-BR')]):
+for i, (route, language) in enumerate([('es','es'),('de','de'),('pt-br','pt-BR'),('fr','fr')]):
     parser = SourceTranslation(i)
     parser.feed(source)
     output = source

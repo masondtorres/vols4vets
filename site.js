@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   var header = document.querySelector('header.site-header,header.home-header');
   if (!header) return;
-  var localizedHomes = {en:'/',es:'/es',de:'/de','pt-br':'/pt-br'};
+  var localizedHomes = {en:'/',es:'/es',de:'/de','pt-br':'/pt-br',fr:'/fr'};
   var route = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
   var actual = Object.keys(localizedHomes).find(function (code) {return localizedHomes[code] === route;});
   var choice = 'en';
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (Object.prototype.hasOwnProperty.call(localizedHomes, stored)) choice = stored;
   } catch (error) {}
   if (!header.querySelector('.v4v-language')) {
-    var options = [['en','EN','English'],['es','ES','Español'],['de','DE','Deutsch'],['pt-br','PT-BR','Português do Brasil']];
+    var options = [['en','EN','English'],['es','ES','Español'],['de','DE','Deutsch'],['pt-br','PT-BR','Português do Brasil'],['fr','FR','Français']];
     var region = document.createElement('div');
     region.className = 'v4v-language no-print';
     region.setAttribute('role','group');
