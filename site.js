@@ -148,3 +148,49 @@ document.addEventListener('DOMContentLoaded', function () {
     syncAskGrok();
   }
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+  var header = document.querySelector('header.site-header,header.home-header');
+  if (!header) return;
+  var localizedHomes = {en:'/',es:'/es',de:'/de','pt-br':'/pt-br'};
+  var route = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+  var actual = Object.keys(localizedHomes).find(function (code) {return localizedHomes[code] === route;});
+  var choice = 'en';
+  try {
+    if (actual) localStorage.setItem('v4v-language', actual);
+    var stored = localStorage.getItem('v4v-language');
+    if (Object.prototype.hasOwnProperty.call(localizedHomes, stored)) choice = stored;
+  } catch (error) {}
+  if (!header.querySelector('.v4v-language')) {
+    var options = [['en','EN','English'],['es','ES','Español'],['de','DE','Deutsch'],['pt-br','PT-BR','Português do Brasil']];
+    var region = document.createElement('div');
+    region.className = 'v4v-language no-print';
+    region.setAttribute('role','group');
+    region.setAttribute('aria-label','Language');
+    var container = document.createElement('div');
+    container.className = 'v4v-language-inner';
+    var label = document.createElement('span');
+    label.className = 'v4v-language-label';
+    label.textContent = 'Language';
+    container.append(label);
+    options.forEach(function (option) {
+      var link = document.createElement('a');
+      var lang = option[0] === 'pt-br' ? 'pt-BR' : option[0];
+      link.href = localizedHomes[option[0]];
+      link.hreflang = lang;
+      link.lang = lang;
+      link.setAttribute('aria-label',option[2]);
+      link.textContent = option[1];
+      container.append(link);
+    });
+    region.append(container);
+    header.append(region);
+  }
+  // Returning via a brand link preserves the chosen guide; plain URLs remain
+  // directly shareable and existing English content is never forcibly redirected.
+  if (choice !== 'en') {
+    document.querySelectorAll('a.brand[href="/"]').forEach(function (brand) {
+      brand.href = localizedHomes[choice];
+    });
+  }
+});

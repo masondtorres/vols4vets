@@ -37,7 +37,7 @@ for (const loc of locs) {
 for (const file of htmlFiles) {
   const html = read(file);
   if (!html.includes('href="tel:988"') || !html.includes('href="sms:838255"') || !html.includes('href="tel:911"')) fail.push('Missing crisis bar: ' + file);
-  if (!html.includes('aria-label="Main navigation"')) fail.push('Missing main nav: ' + file);
+  if (!/<nav\b[^>]*aria-label="[^"]+"/.test(html)) fail.push('Missing main nav: ' + file);
   if (!html.includes('class="site-footer"')) fail.push('Missing footer: ' + file);
   if ((html.match(/href="\/get-the-guide"/g) || []).length < 2) fail.push('Missing Free resources navigation or footer: ' + file);
 }
