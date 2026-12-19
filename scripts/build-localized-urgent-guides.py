@@ -41,13 +41,14 @@ def page(home, locale, slug, strings):
 <h2>{h[16]}</h2><p>{h[17]}</p>
 <p>{link('https://www.va.gov/find-locations/',c[18],'button button-secondary')}</p>
 <p>{link(path_part(locale,'urgent-help'),c[0],'button button-secondary')}</p>'''
-    main = f'''<main id="main"><section class="hero"><div class="container page-intro"><h1>{title}</h1></div></section>
+    main = f'''<main id="main" class="localized-help"><section class="hero"><div class="container page-intro"><h1>{title}</h1></div></section>
 <section class="section"><div class="container content-narrow readable-stack">
 <div class="notice notice-danger">{h[1]}</div>
 {content}
 <p>{link(f'/{file}',c[19],'button button-secondary')}</p><p>{h[20]}</p>
 </div></section></main>'''
     doc = re.sub(r'<main id="main".*?</main>',main,home,count=1,flags=re.S)
+    doc = doc.replace('</head>', '<style>.localized-help{overflow-wrap:anywhere}.localized-help .button{min-width:0;max-width:100%;white-space:normal;text-align:center}</style>\n</head>',1)
     doc = re.sub(r'<title>.*?</title>',f'<title>{title} | Vols4Vets</title>',doc,count=1)
     doc = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*',lambda m:m[1]+desc,doc)
     doc = re.sub(r'(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*',lambda m:m[1]+title,doc)
