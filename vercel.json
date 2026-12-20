@@ -294,6 +294,38 @@
     {
       "source": "/removed-utility-content",
       "destination": "/removed-utility-content.html"
+    },
+    {
+      "source": "/es/knox-county-veteran-service-office-guide",
+      "destination": "/es/knox-county-veteran-service-office-guide.html"
+    },
+    {
+      "source": "/es/dfas-mypay-retired-pay-and-account-access",
+      "destination": "/es/dfas-mypay-retired-pay-and-account-access.html"
+    },
+    {
+      "source": "/de/knox-county-veteran-service-office-guide",
+      "destination": "/de/knox-county-veteran-service-office-guide.html"
+    },
+    {
+      "source": "/de/dfas-mypay-retired-pay-and-account-access",
+      "destination": "/de/dfas-mypay-retired-pay-and-account-access.html"
+    },
+    {
+      "source": "/pt-br/knox-county-veteran-service-office-guide",
+      "destination": "/pt-br/knox-county-veteran-service-office-guide.html"
+    },
+    {
+      "source": "/pt-br/dfas-mypay-retired-pay-and-account-access",
+      "destination": "/pt-br/dfas-mypay-retired-pay-and-account-access.html"
+    },
+    {
+      "source": "/fr/knox-county-veteran-service-office-guide",
+      "destination": "/fr/knox-county-veteran-service-office-guide.html"
+    },
+    {
+      "source": "/fr/dfas-mypay-retired-pay-and-account-access",
+      "destination": "/fr/dfas-mypay-retired-pay-and-account-access.html"
     }
   ],
   "redirects": [
