@@ -39,7 +39,13 @@ for (const file of htmlFiles) {
   if (!html.includes('href="tel:988"') || !html.includes('href="sms:838255"') || !html.includes('href="tel:911"')) fail.push('Missing crisis bar: ' + file);
   if (!/<nav\b[^>]*aria-label="[^"]+"/.test(html)) fail.push('Missing main nav: ' + file);
   if (!html.includes('class="site-footer"')) fail.push('Missing footer: ' + file);
-  if ((html.match(/href="\/get-the-guide"/g) || []).length < 2) fail.push('Missing Free resources navigation or footer: ' + file);
+  const homeLanguage = file.match(/^(es|de|pt-br|fr)\.html$/)?.[1];
+  const localizedGuide = /^(es|de|pt-br|fr)\/get-the-guide\.html$/.test(file);
+  const guidePath = (homeLanguage ? '/' + homeLanguage : '') + '/get-the-guide';
+  if (localizedGuide) {
+    if (!html.includes('href="/downloads/vols4vets-quick-help.pdf?v=field-guide" download')) fail.push('Missing direct PDF download: ' + file);
+    if (html.includes('/api/free-guide')) fail.push('Unexpected form on a localized free guide: ' + file);
+  } else if (html.split('href="' + guidePath + '"').length - 1 < 2) fail.push('Missing Free resources navigation or footer: ' + file);
 }
 const utilityPatterns = ['screen-flashlight','dvd-screensaver','glitch-screen','dead-pixel','best-screen-colors','backlight-bleed'];
 for (const pattern of utilityPatterns) {
