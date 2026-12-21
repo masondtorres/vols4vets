@@ -176,7 +176,13 @@ document.addEventListener('DOMContentLoaded', function () {
     options.forEach(function (option) {
       var link = document.createElement('a');
       var lang = option[0] === 'pt-br' ? 'pt-BR' : option[0];
-      link.href = localizedHomes[option[0]];
+      var matchingRoute = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].find(function (candidate) {
+        return candidate.hreflang.toLowerCase() === lang.toLowerCase();
+      });
+      var target = matchingRoute ? new URL(matchingRoute.href, location.href) : null;
+      link.href = target && target.hostname === 'www.vols4vets.com'
+        ? target.pathname + target.search + target.hash
+        : localizedHomes[option[0]];
       link.hreflang = lang;
       link.lang = lang;
       link.setAttribute('aria-label',option[2]);
