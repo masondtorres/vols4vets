@@ -89,6 +89,7 @@ body{background:var(--home-paper)}
 @media(max-width:520px){.home-header nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem}.home-header nav a{border-top:1px solid #605448;padding-inline:0}.home-header nav .home-books-button{padding-inline:0}.home-emergency-inner,.home-emergency-links{gap:0 .65rem}.home-emergency-inner>strong{margin-top:.3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .quick-home-links{display:flex;flex-wrap:wrap;gap:0 .85rem;margin:.45rem 0 0}.home-main .quick-home-links a{min-height:44px;display:inline-flex;align-items:center;color:#ffb66c;font-weight:750}
+.home-search-privacy{margin:.5rem 0;color:#eee0d1;font-size:.86rem;max-width:55ch;line-height:1.45}.home-free-guide{margin:.65rem 0 0}.home-main .home-free-guide a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:.45rem .75rem;border:1px solid #ffb66c;color:#fff9f1;font-weight:760;text-decoration:underline;text-underline-offset:.22em;line-height:1.35;overflow-wrap:anywhere}.home-main .home-free-guide a:hover{background:#493b30;color:#fff9f1}
 </style>
   <script defer src="/site.js?v=20261219-language-fr"></script>
 </head>
@@ -144,10 +145,12 @@ body{background:var(--home-paper)}
       <p class="home-lead">Find care, get your military records, or talk to someone who can help with a claim. Anywhere in the U.S. No account needed.</p>
       <form action="/search" method="get" class="home-query" role="search">
         <label class="sr-only" for="home-search">Search veterans resources</label>
-        <input id="home-search" name="q" type="search" placeholder="Try DD214, VA claim or housing" required>
+        <input id="home-search" name="q" type="search" placeholder="Try DD214, VA claim or housing" aria-describedby="home-search-privacy" autocomplete="off" required>
         <button type="submit">Search</button>
       </form>
-      <nav class="quick-home-links" aria-label="Common tasks"><a href="/knox-county-veteran-service-office-guide">Knoxville VA claim help</a><a href="/dfas-mypay-retired-pay-and-account-access">DFAS myPay or VA.gov?</a></nav>
+      <p id="home-search-privacy" class="home-search-privacy">Use general search words only. Do not enter personal, claim or medical information.</p>
+      <nav class="quick-home-links" aria-label="Common tasks"><a href="/knox-county-veteran-service-office-guide">Knoxville VA claim help</a><a href="/dfas-mypay-retired-pay-and-account-access">DFAS myPay or VA.gov?</a><a href="/sevier-county-veteran-service-office-guide">Sevier County veterans office</a></nav>
+      <p class="home-free-guide"><a href="/downloads/vols4vets-quick-help.pdf?v=field-guide">Free 4-page quick-help PDF (no email needed)</a></p>
       </div>
       <p class="home-intro-note"><strong>Rooted in Tennessee. Built for veterans everywhere.</strong> Start with official sources for care, benefits, records and local help.</p>
     </div>
