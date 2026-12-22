@@ -38,10 +38,12 @@ for (const file of htmlFiles) {
   const html = read(file);
   if (!html.includes('href="tel:988"') || !html.includes('href="sms:838255"') || !html.includes('href="tel:911"')) fail.push('Missing crisis bar: ' + file);
   if (!/<nav\b[^>]*aria-label="[^"]+"/.test(html)) fail.push('Missing main nav: ' + file);
-  if (!html.includes('class="site-footer"')) fail.push('Missing footer: ' + file);
+  if (!/<footer\b[^>]*class="[^"]*\bsite-footer\b[^"]*"/.test(html)) fail.push('Missing footer: ' + file);
   const homeLanguage = file.match(/^(es|de|pt-br|fr)\.html$/)?.[1];
   const localizedGuide = /^(es|de|pt-br|fr)\/get-the-guide\.html$/.test(file);
-  const guidePath = (homeLanguage ? '/' + homeLanguage : '') + '/get-the-guide';
+  const localizedResource = file.match(/^(es|de|pt-br|fr)\/(?:dfas-mypay-retired-pay-and-account-access|knox-county-veteran-service-office-guide)\.html$/)?.[1];
+  const guideLanguage = homeLanguage || localizedResource;
+  const guidePath = (guideLanguage ? '/' + guideLanguage : '') + '/get-the-guide';
   if (localizedGuide) {
     if (!html.includes('href="/downloads/vols4vets-quick-help.pdf?v=field-guide" download')) fail.push('Missing direct PDF download: ' + file);
     if (html.includes('/api/free-guide')) fail.push('Unexpected form on a localized free guide: ' + file);
