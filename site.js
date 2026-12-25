@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var p = ['865', '771', '3114'].join('-');
+  var p = ['865', '224', '6873'].join('-');
   var e = ['vols4', 'vets', '@', 'gmail', '.', 'com'].join('');
   var tel = 'tel:+1' + p.replace(/-/g, '');
   var mail = 'mailto:' + e;
