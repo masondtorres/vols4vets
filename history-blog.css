@@ -1,0 +1,24 @@
+.history-main{padding-block:clamp(1.5rem,4vw,3.5rem) clamp(2rem,5vw,4rem);min-width:0;background:#fff}
+.history-intro,.history-copy{max-width:760px}
+.history-intro h1{font-family:var(--font-display);font-size:clamp(2rem,5.6vw,3.6rem);line-height:1.15;letter-spacing:-.02em;margin:.35rem 0 .65rem;overflow-wrap:anywhere}
+.history-kicker{color:#853805;font-size:.9rem;font-weight:800;letter-spacing:.055em;margin:0}
+.history-lead{font-size:clamp(1.08rem,2.2vw,1.25rem);line-height:1.65}
+.history-date{font-size:.96rem;color:#46546a}
+.history-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2rem);margin-block:1.25rem 2rem;padding:clamp(.85rem,3vw,1.75rem);border:1px solid #d0d7e2;border-radius:12px;background:#fff}
+.history-feature>div{min-width:0}
+.history-photo{margin:0;min-width:0}
+.history-photo img{width:100%;height:auto}
+.history-photo figcaption{margin:.5rem 0 0;color:#46546a;font-size:.9rem;line-height:1.5}
+.history-photo figcaption a{color:#853805;text-decoration:underline;text-underline-offset:.14em}
+.history-feature h2,.history-copy h2{font-family:var(--font-display);margin:.35rem 0 .65rem;font-size:clamp(1.45rem,3vw,2rem);line-height:1.28;overflow-wrap:anywhere}
+.history-feature h2 a{color:#192b42;text-decoration:underline;text-underline-offset:.14em}
+.history-feature p,.history-copy p{line-height:1.65}
+.history-copy{margin-top:2rem}
+.history-link{display:inline-flex;align-items:center;min-height:44px;color:#853805;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.history-nav{display:flex;flex-wrap:wrap;gap:0 1.3rem;margin-bottom:1rem}
+.history-action{display:inline-flex;align-items:center;min-height:44px;background:#192b42;color:#fff;border-radius:6px;padding:.6rem .9rem;text-decoration:none;font-weight:700;margin-top:.45rem}
+.history-action:hover{background:#293f5d;color:#fff}
+.history-sources{padding-left:1.3rem}
+.history-disclosure{border-top:1px solid #d0d7e2;color:#46546a;padding-top:1rem;font-size:.96rem}
+@media(max-width:760px){.history-feature{grid-template-columns:minmax(0,1fr)}.history-photo figcaption{font-size:.92rem}.history-main{min-width:0}}
+@media(prefers-reduced-motion:reduce){html:has(.history-main){scroll-behavior:auto}}
