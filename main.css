@@ -667,3 +667,67 @@ header .v4v-language a[hreflang]:not([hreflang="en"]):not([hreflang="es"]){displ
 @media(max-width:380px){
   .home-header .home-header-inner .v4v-header-switches{flex:0 1 auto;margin-inline-start:0}
 }
+
+/* Owner-marked compact two-row header. Original crisis links, brand, portfolio
+   and existing menu/search controls are moved as intact DOM nodes. */
+header.v4v-two-line .v4v-topline{
+  width:min(1180px,calc(100% - 1.5rem));margin-inline:auto;
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem 1.1rem;
+  align-items:center;padding:.35rem 0
+}
+header.v4v-two-line .v4v-topline .brand{min-height:48px;justify-self:start}
+header.v4v-two-line .v4v-topline .brand-name{font-family:var(--font-sans);font-weight:700}
+header.v4v-two-line .v4v-topline .home-emergency,
+header.v4v-two-line .v4v-topline .crisis-bar{
+  min-width:0;margin:0;padding:.15rem .6rem;border-radius:4px;color:#fff;
+  background:#6b1212;border:0
+}
+header.v4v-two-line .v4v-topline .home-emergency-inner,
+header.v4v-two-line .v4v-topline .crisis-inner{
+  width:100%;max-width:none;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:flex-end;gap:0 .65rem
+}
+header.v4v-two-line .v4v-topline .home-emergency-links{
+  flex-wrap:wrap;gap:0 .65rem;justify-content:flex-end
+}
+header.v4v-two-line .v4v-topline .crisis-copy{flex:1 1 16rem;line-height:1.35}
+header.v4v-two-line .v4v-topline .crisis-actions{gap:.35rem}
+header.v4v-two-line .v4v-topline .crisis-btn{min-height:44px}
+header.v4v-two-line .v4v-bottomline{
+  width:min(1180px,calc(100% - 1.5rem));margin-inline:auto;min-height:50px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:.2rem .8rem;padding:.1rem 0;border-top:1px solid #50617b;border-bottom:0
+}
+header.v4v-two-line .v4v-bottomline .portfolio-strip{
+  background:transparent;border:0;flex:0 1 auto;min-width:0
+}
+header.v4v-two-line .v4v-bottomline .portfolio-inner{
+  width:auto;min-height:44px;gap:0 .75rem;justify-content:flex-start
+}
+header.v4v-two-line .v4v-bottomline .portfolio-disclosure .portfolio-panel{
+  inset-inline-start:0;inset-inline-end:auto
+}
+header.v4v-two-line .v4v-bottomline .portfolio-follow .portfolio-panel{
+  inset-inline-start:auto;inset-inline-end:0
+}
+header.v4v-two-line .v4v-bottomline .v4v-header-switches{
+  margin-inline-start:auto;flex:0 1 auto;min-width:0
+}
+header.v4v-two-line .v4v-bottomline .header-search{
+  margin-inline-start:auto;max-width:21rem;flex:1 1 12rem
+}
+@media(max-width:850px){
+  header.v4v-two-line .v4v-topline{grid-template-columns:minmax(0,1fr);gap:.3rem}
+  header.v4v-two-line .v4v-topline .home-emergency-inner,
+  header.v4v-two-line .v4v-topline .crisis-inner,
+  header.v4v-two-line .v4v-topline .home-emergency-links{justify-content:flex-start}
+  header.site-header.v4v-two-line{position:relative}
+}
+@media(max-width:460px){
+  header.v4v-two-line .v4v-bottomline .v4v-header-switches{margin-inline-start:0;justify-content:flex-start}
+  header.v4v-two-line .v4v-topline .home-emergency-links a{
+    overflow-wrap:anywhere;min-height:44px
+  }
+  header.v4v-two-line .v4v-topline .home-emergency-inner>strong{margin:0}
+  header.v4v-two-line .v4v-topline .crisis-btn{width:auto}
+}

@@ -246,6 +246,20 @@ document.addEventListener('DOMContentLoaded', function () {
   existingMenu.replaceWith(group);
   row.querySelector('[data-nav-toggle]')?.remove();
   existingPicker.remove();
+  // The owner's marked header: logo + urgent help above, utility links + controls below.
+  // Move the existing elements, not replacement content, keeping all original destinations.
+  const crisis = header.previousElementSibling;
+  const brand = row.querySelector('.brand');
+  const portfolio = header.querySelector('[data-portfolio-strip]');
+  if (crisis && crisis.matches('.home-emergency, .crisis-bar') && brand && portfolio) {
+    const top = document.createElement('div');
+    top.className = 'v4v-topline';
+    header.classList.add('v4v-two-line');
+    row.classList.add('v4v-bottomline');
+    top.append(brand, crisis);
+    header.insertBefore(top, row);
+    row.prepend(portfolio);
+  }
   const switches = [menu, language];
   switches.forEach((item) => item.addEventListener('toggle', () => {
     if (item.open) switches.forEach((other) => { if (other !== item) other.open = false; });
