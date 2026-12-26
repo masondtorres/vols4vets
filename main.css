@@ -655,3 +655,15 @@ body .home-main h2{font-size:clamp(1.85rem,3vw,2.35rem)}
   .home-main .home-need-list{display:block}
   .home-main .home-need-list li{break-inside:avoid;box-shadow:none}
 }
+
+/* Compact the real enhanced header, not the hidden fallback nav. Preserve the dropdowns. */
+.home-header .home-header-inner:has(.v4v-header-switches){
+  display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;
+  padding-block:.65rem
+}
+.home-header .home-header-inner .v4v-header-switches{flex:0 1 auto;margin-inline-start:auto}
+header .v4v-language a[hreflang]:not([hreflang="en"]):not([hreflang="es"]){display:none}
+/* Preserve original legacy locale URLs and alternate metadata. Only the chooser is bilingual. */
+@media(max-width:380px){
+  .home-header .home-header-inner .v4v-header-switches{flex:0 1 auto;margin-inline-start:0}
+}
