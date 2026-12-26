@@ -256,6 +256,41 @@ document.addEventListener('DOMContentLoaded', function () {
     top.className = 'v4v-topline';
     header.classList.add('v4v-two-line');
     row.classList.add('v4v-bottomline');
+    // Desktop retains the full crisis wording. Narrow screens use shorter visible
+    // labels for the same direct links; the accessible names remain the originals.
+    const lang = document.documentElement.lang.toLowerCase().split('-')[0];
+    const labels = lang === 'es'
+      ? {title:'Crisis',call:'988, marca 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Ayuda'}
+      : lang === 'de' ? {title:'Krise',call:'988, dann 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Hilfe'}
+      : lang === 'pt' ? {title:'Crise',call:'988, tecle 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Ajuda'}
+      : lang === 'fr' ? {title:'Crise',call:'988, puis 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Aide'}
+      : {title:'Crisis help',call:'988, press 1',text:'Text 838255',chat:'Chat',danger:'911',help:'Help'};
+    const inner = crisis.querySelector('.home-emergency-inner, .crisis-inner');
+    if (inner) {
+      const fullLabel = inner.querySelector(':scope > strong, :scope > .crisis-copy');
+      if (fullLabel) {
+        fullLabel.classList.add('v4v-crisis-full-label');
+        const compact = document.createElement('strong');
+        compact.className = 'v4v-crisis-short-label';
+        compact.setAttribute('aria-hidden','true');
+        compact.textContent = labels.title;
+        inner.insertBefore(compact,fullLabel);
+      }
+      inner.querySelectorAll('a[href]').forEach((a)=>{
+        const href = a.getAttribute('href');
+        const fullText = a.textContent.trim();
+        let shortText = href === 'tel:988' ? labels.call :
+          href === 'sms:838255' ? labels.text :
+          href === 'tel:911' ? labels.danger :
+          href.includes('veteranscrisisline.net/get-help-now/chat') ? labels.chat :
+          href.includes('urgent-help') || href.includes('resources-crisis-support') ? labels.help : '';
+        if (!shortText || !fullText) return;
+        if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label',fullText);
+        const full = document.createElement('span'); full.className = 'v4v-crisis-full-text'; full.textContent = fullText;
+        const short = document.createElement('span'); short.className = 'v4v-crisis-short-text'; short.setAttribute('aria-hidden','true'); short.textContent = shortText;
+        a.replaceChildren(full,short);
+      });
+    }
     top.append(brand, crisis);
     header.insertBefore(top, row);
     row.prepend(portfolio);
