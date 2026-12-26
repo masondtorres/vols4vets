@@ -8,7 +8,7 @@
     {name:'goal',label:'What kind of next step do you want?',options:['Call the right official office','Know what to bring','Find a local office guide','Start with an official website','Print or save a checklist']}
   ];
   var plans={
-    crisis:{title:'Crisis or immediate danger path',why:'You chose crisis or immediate danger, so this path starts with 911 and veteran crisis support before any checklist.',steps:['If there is immediate danger, call 911 now.','For veteran crisis support, call 988 then press 1 or text 838255.','If safe, open the urgent help page and write down the next official contact.'],bring:['Current location','Safe callback number if available','Immediate safety concern'],official:[['Veterans Crisis Line','/resources-crisis-support'],['Call 911','tel:911']],related:[['Urgent Help','/resources-crisis-support'],['After You Get Your Next Steps','/after-you-get-your-next-steps']]},
+    crisis:{title:'Crisis or immediate danger path',why:'You indicated crisis or immediate danger, so this path starts with 911 and veteran crisis support before any checklist.',steps:['If there is immediate danger, call 911 now.','For veteran crisis support, call 988 then press 1 or text 838255.','If safe, open the urgent help page and write down the next official contact.'],bring:['Current location','Safe callback number if available','Immediate safety concern'],official:[['Veterans Crisis Line','/resources-crisis-support'],['Call 911','tel:911']],related:[['Urgent Help','/resources-crisis-support'],['After You Get Your Next Steps','/after-you-get-your-next-steps']]},
     housing:{title:'Housing risk path',why:'You chose housing risk, so this path starts with VA homeless veteran support and housing/legal checklists.',steps:['If there is immediate danger, call 911.','Contact VA homeless veteran support if you are homeless or may lose housing.','Use the housing checklist and legal aid page if there is an eviction or court deadline.'],bring:['Photo ID if available','Safe callback number','Eviction or utility deadline','County and current sleeping situation'],official:[['VA homeless veteran support','https://www.va.gov/homeless/nationalcallcenter.asp'],['VA Homeless Programs','https://department.va.gov/homeless/']],related:[['Homeless veteran help','/homeless-veteran-help-east-tennessee'],['Housing Risk Action Checklist','/housing-risk-action-checklist'],['Veteran legal aid','/veteran-legal-aid-east-tennessee'],['After You Get Your Next Steps','/after-you-get-your-next-steps']]},
     claim:{title:'VA benefits or disability claim path',why:'You chose VA benefits or a disability claim, so this path starts with VA.gov, accredited help and claim-prep organization.',steps:['Start with VA.gov or an accredited representative.','Use the claim starter checklist before sharing private records.','Bring records to the official office or secure official channel, not to Vols4Vets.'],bring:['Photo ID','DD214 if available','VA letters','Written questions and deadlines'],official:[['VA disability compensation','https://www.va.gov/disability/'],['VA accredited representative search','https://www.va.gov/get-help-from-accredited-representative/find-rep/']],related:[['Tennessee VA benefits help','/tennessee-va-benefits-help'],['Start a VA disability claim','/start-va-disability-claim'],['VA Claim Starter Checklist','/va-claim-starter-checklist'],['What to bring to a VSO','/what-to-bring-vso'],['After You Get Your Next Steps','/after-you-get-your-next-steps']]},
     health:{title:'Health care or Mountain Home VA path',why:'You chose health care or Mountain Home VA, so this path starts with official VA location and appointment pages.',steps:['Use VA Find Locations to confirm the exact office or clinic.','Check service-specific appointment rules before you drive.','Use official VA channels for care questions.'],bring:['Photo ID','VA health card if you have one','Appointment details','Medication list'],official:[['Mountain Home VA location','https://www.va.gov/mountain-home-health-care/locations/james-h-quillen-department-of-veterans-affairs-medical-center/'],['VA Find Locations','https://www.va.gov/find-locations/']],related:[['Mountain Home VA guide','/mountain-home-va-guide'],['Mountain Home VA Location Checklist','/mountain-home-va-location-checklist'],['Mountain Home Appointment Prep','/mountain-home-va-appointment-prep'],['After You Get Your Next Steps','/after-you-get-your-next-steps']]},
@@ -32,12 +32,16 @@
     var extraHtml = '';
     var ready = answers.ready || [];
     var goal = answers.goal || '';
-    var issueKey = planKey(answers.issue);
+    var issueKey = effectiveKey(answers);
+    if (issueKey === 'crisis') return {steps: customSteps, bring: customBring, extra: ''};
 
     // Document gaps: add practical next action if key items missing for the issue
-    if ((issueKey === 'claim' || issueKey === 'records' || issueKey === 'local') && ready.indexOf('DD214') === -1 && ready.indexOf('None of these ready') === -1) {
-      customSteps.unshift('Start an official DD214 or records request now if you do not have one. Use National Archives eVetRecs or the SF-180 form.');
-      extraHtml += '<div class="notice"><strong>Records gap:</strong> Many official offices ask for a DD214. Request it through the National Archives before the appointment if you can.</div>';
+    if (issueKey === 'claim' && ready.indexOf('DD214') === -1) {
+      customSteps.unshift('Do not delay a VA benefits application because you do not have your DD214. VA requests it when it receives your application.');
+      extraHtml += '<div class="notice"><strong>Missing DD214?</strong> VA will request it when you apply for benefits. For a separate copy, use the <a href="https://www.va.gov/records/get-military-service-records/" target="_blank" rel="noopener noreferrer">official VA records guide</a>.</div>';
+    } else if ((issueKey === 'records' || issueKey === 'local') && ready.indexOf('DD214') === -1) {
+      customSteps.unshift('If you need a separate copy of your DD214, use National Archives eVetRecs or the SF-180 form. Confirm what the office requires before delaying an appointment.');
+      extraHtml += '<div class="notice"><strong>Records gap:</strong> Request a separate copy through the <a href="https://www.archives.gov/veterans/military-service-records" target="_blank" rel="noopener noreferrer">National Archives</a> if needed.</div>';
     }
     if (issueKey === 'housing' && ready.indexOf('Court or eviction papers') === -1 && ready.indexOf('None of these ready') === -1) {
       customSteps.push('Gather any eviction notice, utility shutoff notice or court paper and note the exact deadline.');
@@ -61,11 +65,92 @@
 
     return {steps: customSteps, bring: customBring, extra: extraHtml};
   }
+  function effectiveKey(answers){return answers.urgency==='Immediate danger'?'crisis':planKey(answers.issue);}
   function renderPlan(plan,answers){
-    var related=mergeLinks(plan.related,locationLinks(answers.location));
+    var related=effectiveKey(answers)==='crisis'?plan.related:mergeLinks(plan.related,locationLinks(answers.location));
     var custom = customizePlan(plan, answers);
     return '<div class="action-plan-print">'+urgencyCopy(answers.urgency)+custom.extra+'<h2>Your starting path</h2><p><strong>'+plan.title+'</strong></p><h3>Why this path?</h3><p>'+plan.why+'</p><h2>Three exact next steps</h2><ol>'+custom.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><h2>What to bring</h2><ul class="plain-list">'+custom.bring.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><h2>What not to send to Vols4Vets</h2><p>Do not send Social Security numbers, claim numbers, DD214s, medical records, legal papers, passwords or private case details to Vols4Vets.</p><h2>Official starting links</h2>'+links(plan.official)+'<h2>Related Vols4Vets pages</h2>'+links(related)+'<div class="tool-actions no-print"><button class="button" type="button" data-print-plan>Print this plan</button><button class="button button-secondary" type="button" data-copy-plan>Copy this plan</button><button class="button button-secondary" type="button" data-save-plan>Save this path on this device</button><button class="button button-secondary" type="button" data-clear-plan>Clear saved path</button><button class="button button-secondary" type="button" data-start-over>Start over</button></div><p class="small">Saved paths stay in this browser on this device. They are not sent to Vols4Vets.</p><p class="small">This tool gives starting points only. It does not diagnose, file claims, give legal advice, give medical advice or contact any office for you.</p><p class="small" data-copy-status aria-live="polite"></p></div>';
   }
   function plainText(result){return result.innerText||result.textContent||'';}
-  document.addEventListener('DOMContentLoaded',function(){var form=document.querySelector('[data-triage-form]');var result=document.querySelector('[data-triage-result]');if(!form||!result)return;form.classList.add('is-enhanced');function build(){var answers={issue:selected('issue')[0],location:selected('location')[0],urgency:selected('urgency')[0],ready:selected('ready'),goal:selected('goal')[0]};var plan=plans[planKey(answers.issue)];result.innerHTML=renderPlan(plan,answers);return {answers:answers,key:planKey(answers.issue),html:result.innerHTML,text:plainText(result)};}var saved=localStorage.getItem(STORAGE_KEY);if(saved){try{var old=JSON.parse(saved);result.innerHTML=old.html+'<p class="small"><strong>Saved path restored from this device.</strong></p>';}catch(e){localStorage.removeItem(STORAGE_KEY);}}form.addEventListener('submit',function(e){e.preventDefault();var answers={issue:selected('issue')[0],location:selected('location')[0],urgency:selected('urgency')[0],ready:selected('ready'),goal:selected('goal')[0]};if(!answers.issue||!answers.location||!answers.urgency||!answers.goal){result.innerHTML='<div class="notice"><strong>Choose an answer for each question.</strong> Nothing is sent to Vols4Vets.</div>';result.scrollIntoView({behavior:'smooth',block:'start'});return;}build();result.scrollIntoView({behavior:'smooth',block:'start'});});result.addEventListener('click',function(e){var status=result.querySelector('[data-copy-status]');if(e.target.matches('[data-print-plan]'))window.print();if(e.target.matches('[data-copy-plan]')){if(navigator.clipboard){navigator.clipboard.writeText(plainText(result)).then(function(){e.target.textContent='Copied';},function(){if(status)status.textContent='Copy is not available in this browser. Use print instead.';});}else if(status){status.textContent='Copy is not available in this browser. Use print instead.';}}if(e.target.matches('[data-save-plan]')){localStorage.setItem(STORAGE_KEY,JSON.stringify({html:result.innerHTML,text:plainText(result),savedAt:new Date().toISOString()}));e.target.textContent='Saved on this device';}if(e.target.matches('[data-clear-plan]')){localStorage.removeItem(STORAGE_KEY);e.target.textContent='Saved path cleared';}if(e.target.matches('[data-start-over]')){form.reset();form.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(function(input){input.checked=false;});result.innerHTML='<h2>Your action plan will appear here.</h2><p>Choose the options that fit your situation. This tool gives starting points only. It does not diagnose, file claims, give legal advice, give medical advice or contact any office for you.</p><p class="small">Saved paths stay in this browser on this device. They are not sent to Vols4Vets.</p>';form.scrollIntoView({behavior:'smooth',block:'start'});}});});
+  function validAnswers(value){
+    if(!value||typeof value!=='object'||Array.isArray(value))return null;
+    var clean={};
+    for(var i=0;i<questions.length;i++){
+      var q=questions[i], answer=value[q.name];
+      if(q.multi){
+        if(!Array.isArray(answer)||answer.some(function(v){return q.options.indexOf(v)===-1;}))return null;
+        clean[q.name]=answer.filter(function(v,index){return answer.indexOf(v)===index;});
+      } else {
+        if(q.options.indexOf(answer)===-1)return null;
+        clean[q.name]=answer;
+      }
+    }
+    return clean;
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var form=document.querySelector('[data-triage-form]'),result=document.querySelector('[data-triage-result]');
+    if(!form||!result)return;
+    var currentAnswers=null,legacyText=null,legacyDetails=null;
+    form.classList.add('is-enhanced');
+    function readAnswers(){return {issue:selected('issue')[0],location:selected('location')[0],urgency:selected('urgency')[0],ready:selected('ready'),goal:selected('goal')[0]};}
+    function display(answers){
+      currentAnswers=answers;legacyText=null;legacyDetails=null;
+      result.innerHTML=renderPlan(plans[effectiveKey(answers)],answers);
+    }
+    function restoreChoices(answers){
+      questions.forEach(function(q){
+        Array.from(form.querySelectorAll('[name="'+q.name+'"]')).forEach(function(input){
+          input.checked=q.multi?answers[q.name].indexOf(input.value)!==-1:answers[q.name]===input.value;
+        });
+      });
+    }
+    function savedNotice(text){var p=document.createElement('p');p.className='small';p.textContent=text;result.appendChild(p);}
+    function showLegacy(value){
+      result.innerHTML='<h2>Previously saved path</h2><p>This older saved path may contain outdated guidance. Choose your answers again for current steps. The earlier text is retained on this device.</p><div class="tool-actions no-print"><button class="button" type="button" data-print-plan>Print</button><button class="button button-secondary" type="button" data-copy-plan>Copy previous text</button><button class="button button-secondary" type="button" data-clear-plan>Clear saved path</button><button class="button button-secondary" type="button" data-start-over>Start over</button></div><p class="small" data-copy-status aria-live="polite"></p>';
+      if(typeof value.text==='string'){
+        legacyText=value.text;
+        var details=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p');
+        summary.textContent='Show older saved text';
+        body.textContent=value.text;
+        body.style.whiteSpace='pre-wrap';
+        details.appendChild(summary);details.appendChild(body);result.appendChild(details);legacyDetails=details;
+      }
+    }
+    try{
+      var saved=localStorage.getItem(STORAGE_KEY);
+      if(saved){
+        var old=JSON.parse(saved),restored=old&&validAnswers(old.answers);
+        if(restored){restoreChoices(restored);display(restored);savedNotice('Saved path restored from this device.');}
+        else if(old&&typeof old==='object'&&(typeof old.text==='string'||typeof old.html==='string'))showLegacy(old);
+      }
+    }catch(e){savedNotice('Saved path could not be restored. You can still choose new answers.');}
+    form.addEventListener('submit',function(e){
+      e.preventDefault();var answers=validAnswers(readAnswers());
+      if(!answers){currentAnswers=null;legacyText=null;legacyDetails=null;result.innerHTML='<div class="notice"><strong>Choose an answer for each question.</strong> Nothing is sent to Vols4Vets.</div>';}
+      else display(answers);
+      result.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    result.addEventListener('click',function(e){
+      var status=result.querySelector('[data-copy-status]');
+      if(e.target.matches('[data-print-plan]')){if(legacyDetails)legacyDetails.open=true;window.print();}
+      if(e.target.matches('[data-copy-plan]')){
+        if(navigator.clipboard){navigator.clipboard.writeText(legacyText===null?plainText(result):legacyText).then(function(){e.target.textContent='Copied';},function(){if(status)status.textContent='Copy is not available in this browser. Use print instead.';});}
+        else if(status){status.textContent='Copy is not available in this browser. Use print instead.';}
+      }
+      if(e.target.matches('[data-save-plan]')&&currentAnswers){
+        try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:2,answers:currentAnswers,savedAt:new Date().toISOString()}));e.target.textContent='Saved on this device';}
+        catch(err){if(status)status.textContent='This browser could not save the path. You can still print or copy it.';}
+      }
+      if(e.target.matches('[data-clear-plan]')){
+        try{localStorage.removeItem(STORAGE_KEY);e.target.textContent='Saved path cleared';}
+        catch(err){if(status)status.textContent='This browser could not clear the saved path.';}
+      }
+      if(e.target.matches('[data-start-over]')){
+        currentAnswers=null;legacyText=null;legacyDetails=null;form.reset();
+        form.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(function(input){input.checked=false;});
+        result.innerHTML='<h2>Your action plan will appear here.</h2><p>Choose the options that fit your situation. This tool gives starting points only. It does not diagnose, file claims, give legal advice, give medical advice or contact any office for you.</p>';
+        form.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    });
+  });
 })();
