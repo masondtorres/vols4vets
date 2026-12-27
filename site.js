@@ -10,6 +10,13 @@ document.addEventListener('DOMContentLoaded', function () {
       portfolio = portfolioHeader.querySelector('[data-portfolio-strip]');
     }
     if (portfolio) {
+      // Keep the existing social destinations; name the dropdown clearly.
+      const follow = portfolio.querySelector('.portfolio-follow');
+      if (follow) {
+        const label = document.documentElement.lang.toLowerCase().split('-')[0] === 'es' ? 'Síguenos' : 'Follow Us';
+        follow.querySelector('summary').textContent = label;
+        follow.querySelector('.portfolio-panel').setAttribute('aria-label', label);
+      }
       document.addEventListener('pointerdown', function(event) { if(!portfolio.contains(event.target)) portfolio.querySelectorAll('details.portfolio-disclosure').forEach(function(details) { details.open = false; }); });
       portfolio.querySelectorAll('details.portfolio-disclosure').forEach(function(details) {
         details.addEventListener('toggle', function() {
@@ -221,6 +228,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const copy = link.cloneNode(true);
       if (kind === 'language') {
         const lang = (link.getAttribute('hreflang') || '').toLowerCase();
+        if (lang !== 'en' && lang !== 'es') return;
         const name = link.getAttribute('aria-label') || names[lang];
         if (name) copy.textContent = name;
         if (!copy.hasAttribute('aria-current') && copy.pathname.replace(/\/$/,'') === location.pathname.replace(/\/$/,'')) copy.setAttribute('aria-current','page');
@@ -232,11 +240,68 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   const menu = build('nav', menuLabel, existingMenu);
   const language = build('language', languageLabel, existingPicker);
-  if (!menu.querySelector('a') || language.querySelectorAll('a').length !== 5) return;
+  if (!menu.querySelector('a') || language.querySelectorAll('a').length !== 2) return;
   group.append(menu, language);
   existingMenu.replaceWith(group);
   row.querySelector('[data-nav-toggle]')?.remove();
   existingPicker.remove();
+
+  // Two structural bands: approved brand and urgent help above; existing
+  // portfolio, search (where present), and menu/language controls below.
+  // Move the original nodes intact rather than rebuilding destinations.
+  const crisis = header.previousElementSibling;
+  const brand = row.querySelector('.brand');
+  const portfolio = header.querySelector('[data-portfolio-strip]');
+  if (crisis && crisis.matches('.home-emergency, .crisis-bar') && brand && portfolio) {
+    const languageCode = currentLocale.split('-')[0];
+    const shortLabels = {
+      en: {title:'Veteran crisis help',call:'988, press 1',text:'Text 838255',chat:'Chat',danger:'Call 911 (danger)',help:'Urgent help'},
+      es: {title:'Crisis de veteranos',call:'988, marca 1',text:'SMS 838255',chat:'Chat',danger:'Llama 911 (peligro)',help:'Ayuda urgente'},
+      de: {title:'Veteranen-Krisenhilfe',call:'988, dann 1',text:'SMS 838255',chat:'Chat',danger:'911 bei Gefahr',help:'Dringende Hilfe'},
+      pt: {title:'Crise de veteranos',call:'988, tecle 1',text:'SMS 838255',chat:'Bate-papo',danger:'Ligue 911 (perigo)',help:'Ajuda urgente'},
+      fr: {title:'Crise des anciens combattants',call:'988, puis 1',text:'SMS 838255',chat:'Clavardage',danger:'Appelez 911 (danger)',help:'Aide urgente'}
+    };
+    const labels = shortLabels[languageCode] || shortLabels.en;
+    const inner = crisis.querySelector('.home-emergency-inner, .crisis-inner');
+    if (inner) {
+      const fullLabel = inner.querySelector(':scope > strong, :scope > .crisis-copy');
+      if (fullLabel) {
+        fullLabel.classList.add('v4v-crisis-full-label');
+        const compact = document.createElement('strong');
+        compact.className = 'v4v-crisis-short-label';
+        compact.setAttribute('aria-hidden','true');
+        compact.textContent = labels.title;
+        inner.insertBefore(compact, fullLabel);
+      }
+      inner.querySelectorAll('a[href]').forEach((a) => {
+        const href = a.getAttribute('href');
+        const fullText = a.textContent.trim();
+        const shortText =
+          href === 'tel:988' ? labels.call :
+          href === 'sms:838255' ? labels.text :
+          href === 'tel:911' ? labels.danger :
+          href === 'https://www.veteranscrisisline.net/get-help-now/chat/' ? labels.chat :
+          href === '/resources-crisis-support' || href.endsWith('/urgent-help') ? labels.help : '';
+        if (!shortText || !fullText) return;
+        if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label', fullText);
+        const full = document.createElement('span');
+        full.className = 'v4v-crisis-full-text';
+        full.textContent = fullText;
+        const compact = document.createElement('span');
+        compact.className = 'v4v-crisis-short-text';
+        compact.setAttribute('aria-hidden','true');
+        compact.textContent = shortText;
+        a.replaceChildren(full, compact);
+      });
+      const top = document.createElement('div');
+      top.className = 'v4v-topline';
+      header.classList.add('v4v-two-line');
+      row.classList.add('v4v-bottomline');
+      top.append(brand, crisis);
+      header.insertBefore(top, row);
+      row.prepend(portfolio);
+    }
+  }
   const switches = [menu, language];
   switches.forEach((item) => item.addEventListener('toggle', () => {
     if (item.open) switches.forEach((other) => { if (other !== item) other.open = false; });
