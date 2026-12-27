@@ -42,7 +42,8 @@ for (const file of htmlFiles) {
   const homeLanguage = file.match(/^(es|de|pt-br|fr)\.html$/)?.[1];
   const localizedGuide = /^(es|de|pt-br|fr)\/get-the-guide\.html$/.test(file);
   const localizedResource = file.match(/^(es|de|pt-br|fr)\/(?:dfas-mypay-retired-pay-and-account-access|knox-county-veteran-service-office-guide)\.html$/)?.[1];
-  const guideLanguage = homeLanguage || localizedResource;
+  const localizedBlog = /^es\/blog(?:\/uss-swordfish)?\.html$/.test(file) ? "es" : undefined;
+  const guideLanguage = homeLanguage || localizedResource || localizedBlog;
   const guidePath = (guideLanguage ? '/' + guideLanguage : '') + '/get-the-guide';
   if (localizedGuide) {
     if (!html.includes('href="/downloads/vols4vets-quick-help.pdf?v=field-guide" download')) fail.push('Missing direct PDF download: ' + file);
