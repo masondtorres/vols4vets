@@ -10,6 +10,14 @@ document.addEventListener('DOMContentLoaded', function () {
       portfolio = portfolioHeader.querySelector('[data-portfolio-strip]');
     }
     if (portfolio) {
+      const follow = portfolio.querySelector('details.portfolio-follow');
+      if (follow) {
+        const label = (document.documentElement.lang || '').toLowerCase().split('-')[0] === 'es' ? 'Síguenos' : 'Follow Us';
+        const summary = follow.querySelector('summary');
+        if (summary) summary.textContent = label;
+        const panel = follow.querySelector('.portfolio-panel');
+        if (panel) panel.setAttribute('aria-label', label);
+      }
       document.addEventListener('pointerdown', function(event) { if(!portfolio.contains(event.target)) portfolio.querySelectorAll('details.portfolio-disclosure').forEach(function(details) { details.open = false; }); });
       portfolio.querySelectorAll('details.portfolio-disclosure').forEach(function(details) {
         details.addEventListener('toggle', function() {
@@ -195,6 +203,12 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   const header = document.querySelector('header.site-header, header.home-header');
   if (!header) return;
+  // Use the approved original shield without stretching or cropping it.
+  const approvedLogo = header.querySelector('.brand img.brand-mark');
+  if (approvedLogo) {
+    approvedLogo.src = '/vols4vets-brand-master.png';
+    approvedLogo.classList.add('v4v-approved-logo');
+  }
   const row = header.querySelector('.nav-wrap, .home-header-inner');
   if (!row) return;
   const existingMenu = row.querySelector('#main-nav, nav');
@@ -204,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const labels = {en:['Menu','Language'],es:['Menú','Idioma'],de:['Menü','Sprache'],'pt-br':['Menu','Idioma'],fr:['Menu','Langue']};
   const [menuLabel,languageLabel] = labels[currentLocale] || labels.en;
   const style = document.createElement('style');
-  style.textContent = ".site-switches{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;flex-wrap:wrap;flex:none}\n.site-switch{position:relative}\n.site-switch summary{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;box-sizing:border-box;list-style:none;border:1px solid transparent;border-radius:.58rem;padding:.35rem .65rem;white-space:nowrap;font:inherit;font-size:.875rem;font-weight:800;cursor:pointer}\n.site-switch summary::-webkit-details-marker{display:none}\n.site-switch summary::after{content:\"\";width:.42rem;height:.42rem;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:rotate(45deg);margin-inline-start:.1rem;margin-block-end:.2rem}\n.site-switch[open] summary::after{transform:rotate(225deg);margin-block-end:-.2rem}\n.site-switch--nav summary{background:#173d2f;color:#fff;border-color:#173d2f}\n.site-switch--language summary{background:#fff7df;color:#512c05;border-color:#9c681f}\n.site-switch summary:focus-visible,.site-panel a:focus-visible{outline:3px solid #2865b3;outline-offset:3px}\n.site-panel{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);display:grid;list-style:none;margin:0;padding:.35rem;gap:.15rem;min-width:min(14rem,calc(100vw - 2rem));width:max-content;max-width:calc(100vw - 2rem);max-height:min(58vh,28rem);overflow:auto;border:1px solid #b4c5d9;border-radius:.65rem;background:#fff;color:#172033;box-shadow:0 9px 24px #0b203d40;z-index:55}\n.site-switch:not([open])>.site-panel{display:none!important}\n.site-panel a{display:flex;align-items:center;min-height:44px;padding:.35rem .65rem;border-radius:.4rem;text-decoration:none;color:#172033;white-space:normal;overflow-wrap:anywhere}\n.site-panel a:hover,.site-panel a[aria-current=page]{background:#eaf2ff;color:#153e7a;text-decoration:underline;text-underline-offset:.2rem}\n@media(max-width:410px){.site-switches{gap:.3rem}.site-switch summary{padding-inline:.4rem;font-size:.84rem}}\n@media print{.site-switches{display:none!important}}\n\nheader .v4v-header-switches{margin-inline-start:auto;align-self:center}\nheader .v4v-header-switches .site-panel a{background:#fff;color:#172419}\nheader .v4v-header-switches .site-panel a:hover,header .v4v-header-switches .site-panel a[aria-current=page]{background:#e8f5ed;color:#173d2f}\n.home-header-inner,.site-header .nav-wrap{position:relative}\n@media(max-width:550px){header .v4v-header-switches{flex:1 1 auto;min-width:min-content}}\n@media(max-width:480px){.site-switches{position:relative}.site-switches .site-switch{position:static}}\n\nheader .v4v-header-switches .site-panel{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}\nheader .v4v-header-switches .site-panel a{border:0;padding:.35rem .65rem;outline-offset:0}\nheader .v4v-header-switches .site-panel a:focus-visible{outline:3px solid #2865b3;outline-offset:-3px}\n";
+  style.textContent = ".site-switches{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;flex-wrap:wrap;flex:none}\n.site-switch{position:relative}\n.site-switch summary{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;box-sizing:border-box;list-style:none;border:1px solid transparent;border-radius:.58rem;padding:.35rem .65rem;white-space:nowrap;font:inherit;font-size:.875rem;font-weight:800;cursor:pointer}\n.site-switch summary::-webkit-details-marker{display:none}\n.site-switch summary::after{content:\"\";width:.42rem;height:.42rem;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:rotate(45deg);margin-inline-start:.1rem;margin-block-end:.2rem}\n.site-switch[open] summary::after{transform:rotate(225deg);margin-block-end:-.2rem}\n.site-switch--nav summary{background:#192b42;color:#fff;border-color:#9aa8bc}\n.site-switch--language summary{background:#fff;color:#172033;border-color:#b95200}\n.site-switch summary:focus-visible,.site-panel a:focus-visible{outline:3px solid #2865b3;outline-offset:3px}\n.site-panel{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);display:grid;list-style:none;margin:0;padding:.35rem;gap:.15rem;min-width:min(14rem,calc(100vw - 2rem));width:max-content;max-width:calc(100vw - 2rem);max-height:min(58vh,28rem);overflow:auto;border:1px solid #b4c5d9;border-radius:.65rem;background:#fff;color:#172033;box-shadow:0 9px 24px #0b203d40;z-index:55}\n.site-switch:not([open])>.site-panel{display:none!important}\n.site-panel a{display:flex;align-items:center;min-height:44px;padding:.35rem .65rem;border-radius:.4rem;text-decoration:none;color:#172033;white-space:normal;overflow-wrap:anywhere}\n.site-panel a:hover,.site-panel a[aria-current=page]{background:#eaf2ff;color:#153e7a;text-decoration:underline;text-underline-offset:.2rem}\n@media(max-width:410px){.site-switches{gap:.3rem}.site-switch summary{padding-inline:.4rem;font-size:.84rem}}\n@media print{.site-switches{display:none!important}}\n\nheader .v4v-header-switches{margin-inline-start:auto;align-self:center}\nheader .v4v-header-switches .site-panel a{background:#fff;color:#172033}\nheader .v4v-header-switches .site-panel a:hover,header .v4v-header-switches .site-panel a[aria-current=page]{background:#eef3f7;color:#192b42}\n.home-header-inner,.site-header .nav-wrap{position:relative}\n@media(max-width:550px){header .v4v-header-switches{flex:1 1 auto;min-width:min-content}}\n@media(max-width:480px){.site-switches{position:relative}.site-switches .site-switch{position:static}}\n\nheader .v4v-header-switches .site-panel{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}\nheader .v4v-header-switches .site-panel a{border:0;padding:.35rem .65rem;outline-offset:0}\nheader .v4v-header-switches .site-panel a:focus-visible{outline:3px solid #2865b3;outline-offset:-3px}\n";
   document.head.append(style);
   const group = document.createElement('div');
   group.className = 'site-switches v4v-header-switches no-print';
@@ -221,6 +235,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const copy = link.cloneNode(true);
       if (kind === 'language') {
         const lang = (link.getAttribute('hreflang') || '').toLowerCase();
+        if (lang !== 'en' && lang !== 'es') return;
         const name = link.getAttribute('aria-label') || names[lang];
         if (name) copy.textContent = name;
         if (!copy.hasAttribute('aria-current') && copy.pathname.replace(/\/$/,'') === location.pathname.replace(/\/$/,'')) copy.setAttribute('aria-current','page');
@@ -232,11 +247,60 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   const menu = build('nav', menuLabel, existingMenu);
   const language = build('language', languageLabel, existingPicker);
-  if (!menu.querySelector('a') || language.querySelectorAll('a').length !== 5) return;
+  if (!menu.querySelector('a') || language.querySelectorAll('a').length !== 2) return;
   group.append(menu, language);
   existingMenu.replaceWith(group);
   row.querySelector('[data-nav-toggle]')?.remove();
   existingPicker.remove();
+  // The owner's marked header: logo + urgent help above, utility links + controls below.
+  // Move the existing elements, not replacement content, keeping all original destinations.
+  const crisis = header.previousElementSibling;
+  const brand = row.querySelector('.brand');
+  const portfolio = header.querySelector('[data-portfolio-strip]');
+  if (crisis && crisis.matches('.home-emergency, .crisis-bar') && brand && portfolio) {
+    const top = document.createElement('div');
+    top.className = 'v4v-topline';
+    header.classList.add('v4v-two-line');
+    row.classList.add('v4v-bottomline');
+    // Desktop retains the full crisis wording. Narrow screens use shorter visible
+    // labels for the same direct links; the accessible names remain the originals.
+    const lang = document.documentElement.lang.toLowerCase().split('-')[0];
+    const labels = lang === 'es'
+      ? {title:'Crisis',call:'988, marca 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Ayuda'}
+      : lang === 'de' ? {title:'Krise',call:'988, dann 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Hilfe'}
+      : lang === 'pt' ? {title:'Crise',call:'988, tecle 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Ajuda'}
+      : lang === 'fr' ? {title:'Crise',call:'988, puis 1',text:'SMS 838255',chat:'Chat',danger:'911',help:'Aide'}
+      : {title:'Crisis help',call:'988, press 1',text:'Text 838255',chat:'Chat',danger:'911',help:'Help'};
+    const inner = crisis.querySelector('.home-emergency-inner, .crisis-inner');
+    if (inner) {
+      const fullLabel = inner.querySelector(':scope > strong, :scope > .crisis-copy');
+      if (fullLabel) {
+        fullLabel.classList.add('v4v-crisis-full-label');
+        const compact = document.createElement('strong');
+        compact.className = 'v4v-crisis-short-label';
+        compact.setAttribute('aria-hidden','true');
+        compact.textContent = labels.title;
+        inner.insertBefore(compact,fullLabel);
+      }
+      inner.querySelectorAll('a[href]').forEach((a)=>{
+        const href = a.getAttribute('href');
+        const fullText = a.textContent.trim();
+        let shortText = href === 'tel:988' ? labels.call :
+          href === 'sms:838255' ? labels.text :
+          href === 'tel:911' ? labels.danger :
+          href.includes('veteranscrisisline.net/get-help-now/chat') ? labels.chat :
+          href.includes('urgent-help') || href.includes('resources-crisis-support') ? labels.help : '';
+        if (!shortText || !fullText) return;
+        if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label',fullText);
+        const full = document.createElement('span'); full.className = 'v4v-crisis-full-text'; full.textContent = fullText;
+        const short = document.createElement('span'); short.className = 'v4v-crisis-short-text'; short.setAttribute('aria-hidden','true'); short.textContent = shortText;
+        a.replaceChildren(full,short);
+      });
+    }
+    top.append(brand, crisis);
+    header.insertBefore(top, row);
+    row.prepend(portfolio);
+  }
   const switches = [menu, language];
   switches.forEach((item) => item.addEventListener('toggle', () => {
     if (item.open) switches.forEach((other) => { if (other !== item) other.open = false; });
