@@ -99,7 +99,7 @@
     plan=nationalPlan(plan,answers);
     var related=effectiveKey(answers)==='crisis'?plan.related:mergeLinks(plan.related,locationLinks(answers.location));
     var custom = customizePlan(plan, answers);
-    return '<div class="action-plan-print">'+urgencyCopy(answers.urgency)+custom.extra+'<h2>Your starting path</h2><p><strong>'+plan.title+'</strong></p><h3>Why this path?</h3><p>'+plan.why+'</p><h2>Three exact next steps</h2><ol>'+custom.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><h2>What to bring</h2><ul class="plain-list">'+custom.bring.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><h2>What not to send to Vols4Vets</h2><p>Do not send Social Security numbers, claim numbers, DD214s, medical records, legal papers, passwords or private case details to Vols4Vets.</p><h2>Official starting links</h2>'+links(plan.official)+'<h2>Related Vols4Vets pages</h2>'+links(related)+'<div class="tool-actions no-print"><button class="button" type="button" data-print-plan>Print this plan</button><button class="button button-secondary" type="button" data-copy-plan>Copy this plan</button><button class="button button-secondary" type="button" data-save-plan>Save this path on this device</button><button class="button button-secondary" type="button" data-clear-plan>Clear saved path</button><button class="button button-secondary" type="button" data-start-over>Start over</button></div><p class="small">Saved paths stay in this browser on this device. They are not sent to Vols4Vets.</p><p class="small">This tool gives starting points only. It does not diagnose, file claims, give legal advice, give medical advice or contact any office for you.</p><p class="small" data-copy-status aria-live="polite"></p></div>';
+    return '<div class="action-plan-print">'+urgencyCopy(answers.urgency)+custom.extra+'<h2>Your starting path</h2><p><strong>'+plan.title+'</strong></p><h3>Why this path?</h3><p>'+plan.why+'</p><h2>'+(custom.steps.length===3?'Three exact next steps':'Next steps')+'</h2><ol>'+custom.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><h2>What to bring</h2><ul class="plain-list">'+custom.bring.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><h2>What not to send to Vols4Vets</h2><p>Do not send Social Security numbers, claim numbers, DD214s, medical records, legal papers, passwords or private case details to Vols4Vets.</p><h2>Official starting links</h2>'+links(plan.official)+'<h2>Related Vols4Vets pages</h2>'+links(related)+'<div class="tool-actions no-print"><button class="button" type="button" data-print-plan>Print this plan</button><button class="button button-secondary" type="button" data-copy-plan>Copy this plan</button><button class="button button-secondary" type="button" data-save-plan>Save this path on this device</button><button class="button button-secondary" type="button" data-clear-plan>Clear saved path</button><button class="button button-secondary" type="button" data-start-over>Start over</button></div><p class="small">Saved paths stay in this browser on this device. They are not sent to Vols4Vets.</p><p class="small">This tool gives starting points only. It does not diagnose, file claims, give legal advice, give medical advice or contact any office for you.</p><p class="small" data-copy-status aria-live="polite"></p></div>';
   }
   function plainText(result){return result.innerText||result.textContent||'';}
   function validAnswers(value){
@@ -158,6 +158,9 @@
       e.preventDefault();var answers=validAnswers(readAnswers());
       if(!answers){currentAnswers=null;legacyText=null;legacyDetails=null;result.innerHTML='<div class="notice"><strong>Choose an answer for each question.</strong> Nothing is sent to Vols4Vets.</div>';}
       else display(answers);
+      var heading=result.querySelector('h2')||result;
+      heading.setAttribute('tabindex','-1');
+      heading.focus({preventScroll:true});
       result.scrollIntoView({behavior:'smooth',block:'start'});
     });
     result.addEventListener('click',function(e){
@@ -179,6 +182,8 @@
         currentAnswers=null;legacyText=null;legacyDetails=null;form.reset();
         form.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(function(input){input.checked=false;});
         result.innerHTML='<h2>Your action plan will appear here.</h2><p>Choose the options that fit your situation. This tool gives starting points only. It does not diagnose, file claims, give legal advice, give medical advice or contact any office for you.</p>';
+        var firstChoice=form.querySelector('input[type="radio"]');
+        if(firstChoice)firstChoice.focus({preventScroll:true});
         form.scrollIntoView({behavior:'smooth',block:'start'});
       }
     });
