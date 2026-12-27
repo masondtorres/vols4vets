@@ -203,6 +203,12 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   const header = document.querySelector('header.site-header, header.home-header');
   if (!header) return;
+  // Use the approved original shield without stretching or cropping it.
+  const approvedLogo = header.querySelector('.brand img.brand-mark');
+  if (approvedLogo) {
+    approvedLogo.src = '/vols4vets-brand-master.png';
+    approvedLogo.classList.add('v4v-approved-logo');
+  }
   const row = header.querySelector('.nav-wrap, .home-header-inner');
   if (!row) return;
   const existingMenu = row.querySelector('#main-nav, nav');

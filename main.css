@@ -781,3 +781,6 @@ header.v4v-two-line .v4v-crisis-short-text{display:none}
   header.v4v-two-line .v4v-topline .home-emergency-inner,
   header.v4v-two-line .v4v-topline .crisis-inner{justify-content:flex-start}
 }
+
+/* Preserve the approved shield's entire transparent silhouette in the existing mark slot. */
+header img.brand-mark.v4v-approved-logo{object-fit:contain;border-radius:0;background:transparent}
