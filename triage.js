@@ -56,7 +56,7 @@
     } else if (goal === 'Call the right official office') {
       extraHtml += '<div class="notice"><strong>Your goal is to call the right office.</strong> Use the official links below. Write down the name of the person you speak with and any confirmation number.</div>';
     } else if (goal === 'Find a local office guide') {
-      extraHtml += '<div class="notice"><strong>Your goal is a local office guide.</strong> Check the related pages for Sevier, Knox or East Tennessee office details. Confirm hours and appointment rules on the official county or VA page.</div>';
+      extraHtml += eastTennessee(answers.location) ? '<div class="notice"><strong>Your goal is a local office guide.</strong> Check the related pages for Sevier, Knox or East Tennessee office details. Confirm hours and appointment rules on the official county or VA page.</div>' : '<div class="notice"><strong>Your goal is a local office guide.</strong> Use the official directory for the veteran’s own location. Confirm which office serves that area and whether an appointment is needed.</div>';
     } else if (goal === 'Start with an official website') {
       extraHtml += '<div class="notice"><strong>Your goal is to start on an official website.</strong> Open the official links first. Bookmark the page and note any login or document requirements.</div>';
     } else if (goal === 'Print or save a checklist') {
@@ -66,7 +66,37 @@
     return {steps: customSteps, bring: customBring, extra: extraHtml};
   }
   function effectiveKey(answers){return answers.urgency==='Immediate danger'?'crisis':planKey(answers.issue);}
+  function eastTennessee(location){return location==='Sevier County'||location==='Knox County'||location==='East Tennessee, other county';}
+  function nationalPlan(plan,answers){
+    var key=effectiveKey(answers);
+    if(key==='crisis'||eastTennessee(answers.location))return plan;
+    var state=['State and territory veterans affairs offices','https://discover.va.gov/external-resources/?_resource_type=state-veterans-affairs-office'];
+    var locator=['VA Find Locations','https://www.va.gov/find-locations/'];
+    var rep=['VA accredited representative search','https://www.va.gov/get-help-from-accredited-representative/find-rep/'];
+    var ajc=['U.S. Department of Labor veteran employment and job center help','https://www.dol.gov/agencies/vets/veterans/findajob'];
+    var lsc=['Legal Services Corporation civil legal aid finder','https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help'];
+    var after=['After You Get Your Next Steps','/after-you-get-your-next-steps'];
+    var overrides={
+      housing:{official:plan.official.concat([lsc]),related:[['Housing help before it becomes a crisis','/housing-help-before-it-becomes-a-crisis'],['Housing and legal resources','/resources-housing-legal'],after]},
+      claim:{official:plan.official,related:[['Start a VA disability claim','/start-va-disability-claim'],['VA Claim Starter Checklist','/va-claim-starter-checklist'],after]},
+      health:{title:'VA health care path',why:'You chose health care, so this path starts with official VA location and appointment resources for the veteran’s area.',official:[locator,['VA health care','https://www.va.gov/health-care/']],related:[['Health care enrollment and VA locations','/health-care-enrollment-and-va-locations'],['VA benefits and health care resources','/resources-va-benefits-healthcare'],after]},
+      jobs:{official:[ajc],related:[['Civilian jobs and resume translation','/civilian-jobs-and-resume-translation'],['Veteran jobs and school','/veteran-jobs-and-school'],after]},
+      legal:{official:[lsc],related:[['Legal help without guessing','/legal-help-without-guessing'],['Housing and legal resources','/resources-housing-legal'],after]},
+      women:{official:plan.official,related:[['Women veterans resources','/resources-women-veterans'],after]},
+      local:{official:[state,locator,rep],related:[['State veteran benefits resources','/resources-state-benefits'],after]},
+      unsure:{official:[['VA.gov','https://www.va.gov/'],state,locator],related:[['Toolkits','/toolkits'],['Resources','/resources'],['Search','/search'],after]}
+    };
+    var selected=overrides[key];
+    if(!selected)return plan;
+    var resolved=Object.assign({},plan,selected);
+    if(answers.location==='Tennessee, not East Tennessee'&&(key==='local'||key==='unsure')){
+      resolved.official=mergeLinks([['TDVS county lookup','https://www.tn.gov/veteran/contact-us/county-veterans-services.html']],resolved.official);
+    }
+    return resolved;
+  }
+
   function renderPlan(plan,answers){
+    plan=nationalPlan(plan,answers);
     var related=effectiveKey(answers)==='crisis'?plan.related:mergeLinks(plan.related,locationLinks(answers.location));
     var custom = customizePlan(plan, answers);
     return '<div class="action-plan-print">'+urgencyCopy(answers.urgency)+custom.extra+'<h2>Your starting path</h2><p><strong>'+plan.title+'</strong></p><h3>Why this path?</h3><p>'+plan.why+'</p><h2>Three exact next steps</h2><ol>'+custom.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol><h2>What to bring</h2><ul class="plain-list">'+custom.bring.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><h2>What not to send to Vols4Vets</h2><p>Do not send Social Security numbers, claim numbers, DD214s, medical records, legal papers, passwords or private case details to Vols4Vets.</p><h2>Official starting links</h2>'+links(plan.official)+'<h2>Related Vols4Vets pages</h2>'+links(related)+'<div class="tool-actions no-print"><button class="button" type="button" data-print-plan>Print this plan</button><button class="button button-secondary" type="button" data-copy-plan>Copy this plan</button><button class="button button-secondary" type="button" data-save-plan>Save this path on this device</button><button class="button button-secondary" type="button" data-clear-plan>Clear saved path</button><button class="button button-secondary" type="button" data-start-over>Start over</button></div><p class="small">Saved paths stay in this browser on this device. They are not sent to Vols4Vets.</p><p class="small">This tool gives starting points only. It does not diagnose, file claims, give legal advice, give medical advice or contact any office for you.</p><p class="small" data-copy-status aria-live="polite"></p></div>';
