@@ -1,4 +1,7 @@
-document.addEventListener('DOMContentLoaded', function () {
+/* Header enhancement runs at the end of the static header, before main is
+   parsed. Keep the original body-dependent work at DOMContentLoaded. */
+(function () {
+function initializeNavigation() {
   document.documentElement.classList.add('is-enhanced');
   // Shared navigation: static home markup + one accessible enhancement for existing deep pages.
   var portfolioHeader = document.querySelector('header.home-header, header.site-header');
@@ -64,90 +67,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (event.key === 'Escape') setNav(false);
     });
   }
+}
 
-  var p = ['865', '224', '6873'].join('-');
-  var e = ['vols4', 'vets', '@', 'gmail', '.', 'com'].join('');
-  var tel = 'tel:+1' + p.replace(/-/g, '');
-  var mail = 'mailto:' + e;
-  document.querySelectorAll('a').forEach(function (link) {
-    if (link.hasAttribute('data-direct-contact')) return;
-    var href = link.getAttribute('href') || '';
-    if (href === tel || href === mail) {
-      link.setAttribute('href', '/about#contact');
-      link.removeAttribute('target');
-      link.removeAttribute('rel');
-      link.textContent = 'Protected contact section';
-    }
-  });
-
-  var reveal = document.querySelector('[data-reveal-contact]');
-  var target = document.querySelector('[data-contact-target]');
-  if (reveal && target) {
-    reveal.addEventListener('click', function () {
-      target.hidden = false;
-      target.innerHTML = '<h3>Contact details</h3><p><strong>Phone</strong><br><span>' + p + '</span></p><p><strong>Email</strong><br><span>' + e.replace('@', ' [at] ').replace('.', ' [dot] ') + '</span></p><p class="small">Copy the details manually. Direct call and email links are disabled to reduce bot scraping. Do not send Social Security numbers, claim numbers, medical records or passwords.</p>';
-      reveal.setAttribute('aria-expanded', 'true');
-      reveal.textContent = 'Contact details shown';
-      reveal.disabled = true;
-    });
-  }
-
-  var pathPages = [
-    '/resources-crisis-support', '/resources-va-benefits-healthcare', '/resources-jobs-training', '/resources-travel-tickets', '/resources-discounts-deals', '/resources-banking-insurance', '/resources-housing-legal', '/resources-family-support', '/resources-east-tennessee', '/resources-national-global', '/resources-state-benefits', '/resources-education', '/resources-business-entrepreneurship', '/resources-disability-caregiver', '/resources-women-veterans', '/resources-retirees', '/resources-east-tennessee-discounts', '/resources-veteran-owned-businesses', '/east-tennessee-veteran-resources', '/sevierville-veteran-resources', '/sevier-county-veteran-resources', '/knoxville-veteran-resources', '/knox-county-veteran-resources', '/mountain-home-va-guide', '/tennessee-va-benefits-help', '/start-va-disability-claim', '/what-to-bring-vso', '/replace-dd214', '/homeless-veteran-help-east-tennessee', '/veteran-job-help-east-tennessee', '/veteran-legal-aid-east-tennessee', '/women-veterans-east-tennessee', '/military-family-caregiver-help', '/sevier-county-veteran-service-office-guide', '/knox-county-veteran-service-office-guide', '/mountain-home-va-location-checklist', '/american-job-center-east-tennessee-veterans', '/legal-aid-east-tennessee-veterans-guide', '/tennessee-department-veterans-services-guide', '/toolkits', '/va-claim-starter-checklist', '/housing-risk-action-checklist', '/veteran-job-search-starter-kit', '/dd214-replacement-checklist', '/vso-appointment-packet', '/mountain-home-va-appointment-prep', '/legal-aid-deadline-checklist', '/women-veterans-official-support-checklist', '/family-caregiver-support-checklist', '/tennessee-benefits-checklist', '/county-office-call-script', '/after-you-get-your-next-steps', '/most-used'
-  ];
-  var main = document.getElementById('main');
-  if (pathPages.indexOf(current) > -1 && main) {
-    var feedback = document.createElement('section');
-    feedback.className = 'section section-compact no-print';
-    feedback.innerHTML = '<div class="container"><div class="page-feedback"><h2>Did this give you a clear next step?</h2><div class="feedback-actions"><button type="button" data-feedback-answer="yes">Yes</button><button type="button" data-feedback-answer="not-yet">Not yet</button></div><p class="small" aria-live="polite" data-feedback-status></p><p class="small"><a href="/feedback-guidelines">Feedback guidelines</a>. Do not send private details.</p></div></div>';
-    main.appendChild(feedback);
-    feedback.addEventListener('click', function (event) {
-      var btn = event.target.closest('[data-feedback-answer]');
-      if (!btn) return;
-      var status = feedback.querySelector('[data-feedback-status]');
-      if (status) {
-        status.textContent = btn.getAttribute('data-feedback-answer') === 'yes'
-          ? 'Thanks. Nothing private was collected.'
-          : 'Thanks. Try Search, Resources or Report a broken link if a resource did not work. Nothing private was collected.';
-      }
-    });
-  }
-
-  if (main && (document.querySelector('.resource-card') || document.querySelector('.link-list'))) {
-    if (!document.querySelector('.broken-link-report')) {
-      var report = document.createElement('div');
-      report.className = 'broken-link-report no-print';
-      report.innerHTML = '<a href="/report-broken-link">Report a broken link</a>';
-      var firstResource = document.querySelector('.resource-card,.link-list');
-      var section = firstResource && firstResource.classList.contains('resource-card') ? firstResource.closest('.section') : null;
-      if (firstResource && firstResource.classList.contains('link-list') && firstResource.parentNode) {
-        firstResource.parentNode.insertBefore(report, firstResource);
-      } else if (section && section.parentNode) {
-        report.className = 'container broken-link-report no-print';
-        section.parentNode.insertBefore(report, section);
-      } else {
-        main.appendChild(report);
-      }
-    }
-  }
-
-  // The action plan can encode health, housing, disability or legal needs.
-  // Never hand these choices to an external AI provider. Official links remain
-  // in the plan itself. Strip obsolete controls from locally saved older plans.
-  var triageResult = document.querySelector('[data-triage-result]');
-  if (triageResult) {
-    function removeLegacyExternalAI() {
-      triageResult.querySelectorAll('[data-ask-grok-wrap]').forEach(function (element) {
-        element.remove();
-      });
-    }
-    var observer = new MutationObserver(removeLegacyExternalAI);
-    observer.observe(triageResult, { childList: true, subtree: true });
-    removeLegacyExternalAI();
-  }
-});
-
-document.addEventListener('DOMContentLoaded', function () {
+function initializeLanguage() {
   var header = document.querySelector('header.site-header,header.home-header');
   if (!header) return;
   var localizedHomes = {en:'/',es:'/es',de:'/de','pt-br':'/pt-br',fr:'/fr'};
@@ -192,14 +114,21 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   // Returning via a brand link preserves the chosen guide; plain URLs remain
   // directly shareable and existing English content is never forcibly redirected.
-  if (choice !== 'en') {
-    document.querySelectorAll('a.brand[href="/"]').forEach(function (brand) {
-      brand.href = localizedHomes[choice];
-    });
+  function syncBrandChoice(scope) {
+    if (choice !== 'en') {
+      scope.querySelectorAll('a.brand[href="/"]').forEach(function (brand) {
+        brand.href = localizedHomes[choice];
+      });
+    }
   }
-});
+  // The header exists at this script boundary; footer links do not yet.
+  syncBrandChoice(header);
+  document.addEventListener('DOMContentLoaded', function () {
+    syncBrandChoice(document);
+  }, { once: true });
+}
 
-document.addEventListener('DOMContentLoaded', function () {
+function initializeSwitches() {
   const header = document.querySelector('header.site-header, header.home-header');
   if (!header) return;
   const row = header.querySelector('.nav-wrap, .home-header-inner');
@@ -317,4 +246,115 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('pointerdown', (event) => {
     if (!group.contains(event.target)) switches.forEach((item) => { item.open = false; });
   });
-});
+}
+
+function initializeBody() {
+  var current = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+  var p = ['865', '224', '6873'].join('-');
+  var e = ['vols4', 'vets', '@', 'gmail', '.', 'com'].join('');
+  var tel = 'tel:+1' + p.replace(/-/g, '');
+  var mail = 'mailto:' + e;
+  document.querySelectorAll('a').forEach(function (link) {
+    if (link.hasAttribute('data-direct-contact')) return;
+    var href = link.getAttribute('href') || '';
+    if (href === tel || href === mail) {
+      link.setAttribute('href', '/about#contact');
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+      link.textContent = 'Protected contact section';
+    }
+  });
+
+  var reveal = document.querySelector('[data-reveal-contact]');
+  var target = document.querySelector('[data-contact-target]');
+  if (reveal && target) {
+    reveal.addEventListener('click', function () {
+      target.hidden = false;
+      target.innerHTML = '<h3>Contact details</h3><p><strong>Phone</strong><br><span>' + p + '</span></p><p><strong>Email</strong><br><span>' + e.replace('@', ' [at] ').replace('.', ' [dot] ') + '</span></p><p class="small">Copy the details manually. Direct call and email links are disabled to reduce bot scraping. Do not send Social Security numbers, claim numbers, medical records or passwords.</p>';
+      reveal.setAttribute('aria-expanded', 'true');
+      reveal.textContent = 'Contact details shown';
+      reveal.disabled = true;
+    });
+  }
+
+  var pathPages = [
+    '/resources-crisis-support', '/resources-va-benefits-healthcare', '/resources-jobs-training', '/resources-travel-tickets', '/resources-discounts-deals', '/resources-banking-insurance', '/resources-housing-legal', '/resources-family-support', '/resources-east-tennessee', '/resources-national-global', '/resources-state-benefits', '/resources-education', '/resources-business-entrepreneurship', '/resources-disability-caregiver', '/resources-women-veterans', '/resources-retirees', '/resources-east-tennessee-discounts', '/resources-veteran-owned-businesses', '/east-tennessee-veteran-resources', '/sevierville-veteran-resources', '/sevier-county-veteran-resources', '/knoxville-veteran-resources', '/knox-county-veteran-resources', '/mountain-home-va-guide', '/tennessee-va-benefits-help', '/start-va-disability-claim', '/what-to-bring-vso', '/replace-dd214', '/homeless-veteran-help-east-tennessee', '/veteran-job-help-east-tennessee', '/veteran-legal-aid-east-tennessee', '/women-veterans-east-tennessee', '/military-family-caregiver-help', '/sevier-county-veteran-service-office-guide', '/knox-county-veteran-service-office-guide', '/mountain-home-va-location-checklist', '/american-job-center-east-tennessee-veterans', '/legal-aid-east-tennessee-veterans-guide', '/tennessee-department-veterans-services-guide', '/toolkits', '/va-claim-starter-checklist', '/housing-risk-action-checklist', '/veteran-job-search-starter-kit', '/dd214-replacement-checklist', '/vso-appointment-packet', '/mountain-home-va-appointment-prep', '/legal-aid-deadline-checklist', '/women-veterans-official-support-checklist', '/family-caregiver-support-checklist', '/tennessee-benefits-checklist', '/county-office-call-script', '/after-you-get-your-next-steps', '/most-used'
+  ];
+  var main = document.getElementById('main');
+  if (pathPages.indexOf(current) > -1 && main) {
+    var feedback = document.createElement('section');
+    feedback.className = 'section section-compact no-print';
+    feedback.innerHTML = '<div class="container"><div class="page-feedback"><h2>Did this give you a clear next step?</h2><div class="feedback-actions"><button type="button" data-feedback-answer="yes">Yes</button><button type="button" data-feedback-answer="not-yet">Not yet</button></div><p class="small" aria-live="polite" data-feedback-status></p><p class="small"><a href="/feedback-guidelines">Feedback guidelines</a>. Do not send private details.</p></div></div>';
+    main.appendChild(feedback);
+    feedback.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-feedback-answer]');
+      if (!btn) return;
+      var status = feedback.querySelector('[data-feedback-status]');
+      if (status) {
+        status.textContent = btn.getAttribute('data-feedback-answer') === 'yes'
+          ? 'Thanks. Nothing private was collected.'
+          : 'Thanks. Try Search, Resources or Report a broken link if a resource did not work. Nothing private was collected.';
+      }
+    });
+  }
+
+  if (main && (document.querySelector('.resource-card') || document.querySelector('.link-list'))) {
+    if (!document.querySelector('.broken-link-report')) {
+      var report = document.createElement('div');
+      report.className = 'broken-link-report no-print';
+      report.innerHTML = '<a href="/report-broken-link">Report a broken link</a>';
+      var firstResource = document.querySelector('.resource-card,.link-list');
+      var section = firstResource && firstResource.classList.contains('resource-card') ? firstResource.closest('.section') : null;
+      if (firstResource && firstResource.classList.contains('link-list') && firstResource.parentNode) {
+        firstResource.parentNode.insertBefore(report, firstResource);
+      } else if (section && section.parentNode) {
+        report.className = 'container broken-link-report no-print';
+        section.parentNode.insertBefore(report, section);
+      } else {
+        main.appendChild(report);
+      }
+    }
+  }
+
+  // The action plan can encode health, housing, disability or legal needs.
+  // Never hand these choices to an external AI provider. Official links remain
+  // in the plan itself. Strip obsolete controls from locally saved older plans.
+  var triageResult = document.querySelector('[data-triage-result]');
+  if (triageResult) {
+    function removeLegacyExternalAI() {
+      triageResult.querySelectorAll('[data-ask-grok-wrap]').forEach(function (element) {
+        element.remove();
+      });
+    }
+    var observer = new MutationObserver(removeLegacyExternalAI);
+    observer.observe(triageResult, { childList: true, subtree: true });
+    removeLegacyExternalAI();
+  }
+}
+
+let headerInitialized = false;
+function initializeHeader() {
+  if (headerInitialized) return;
+  headerInitialized = true;
+  // Preserve each former event listener's isolation if a header is malformed.
+  try {
+    initializeNavigation();
+  } finally {
+    try {
+      initializeLanguage();
+    } finally {
+      initializeSwitches();
+    }
+  }
+}
+
+// Preserve body/privacy work even if a malformed header cannot initialize.
+document.addEventListener('DOMContentLoaded', initializeBody, { once: true });
+
+// A legacy cached page may still use the former deferred execution boundary.
+if (document.querySelector('header.site-header, header.home-header')) {
+  initializeHeader();
+} else {
+  document.addEventListener('DOMContentLoaded', initializeHeader, { once: true });
+}
+})();
