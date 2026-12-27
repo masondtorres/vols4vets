@@ -103,7 +103,8 @@ button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
   display:inline-flex;align-items:center;gap:.7rem;
   color:#ffffff;text-decoration:none;flex:0 0 auto;
 }
-.brand-mark{width:46px;height:46px;object-fit:cover;border-radius:50%;background:#142338;flex:0 0 46px}
+.brand-mark{width:46px;height:46px;object-fit:contain;border-radius:0;background:transparent;flex:0 0 46px}
+.home-header img.brand-mark{object-fit:contain;border-radius:0;background:transparent}
 .site-header .brand-mark{width:46px;height:46px;flex-basis:46px}
 .brand-text{display:flex;flex-direction:column;line-height:1.1;gap:.12rem}
 .brand-name,.brand span{color:#ffffff;font-family:var(--font-display);font-size:1.22rem;font-weight:700;letter-spacing:-.02em}
